@@ -1,120 +1,251 @@
-# Theme Toggle Feature: Light/Dark Mode
+# Game Submission Form Enhancements
 
-**Type:** Feature
+**Type:** Feature Set
 **Status:** In Progress
-**Started:** 2025-12-13
+**Started:** 2025-12-20
 **Workflow:** Test-Driven Development (TDD)
 
 ## Overview
 
-Add a theme toggle button that switches between light and dark mode. User preference persists in localStorage across sessions. Toggle accessible from AppBar.
+Improve the "Submit Game" form (`SubmitGameDialog`) and player form (`PlayerForm`) to enhance UX and usability:
+
+1. Player name field becomes a combobox (autocomplete) with predefined player options
+2. Allow zero values in numeric fields with blank-defaults-to-zero logic
+3. Add CSV import functionality to bulk-fill player data
+4. Improve mobile responsiveness (fix horizontal scrolling)
 
 ## Implementation Plan
 
-### 1. Extend Theme System (`src/theme.ts`)
+### 1. Create Player Names Utility (`src/utils/playerNames.ts`)
 
-- Create two theme variants: `lightTheme` and `darkTheme` using MUI's `createTheme`
-- Export factory function `getTheme(mode: 'light' | 'dark')` that returns appropriate theme
-- Define color palettes for both modes (primary, secondary, background, text)
+- Export list of accepted player names: `['TheSeccol', 'petman13', 'Ajvo']`
+- Function `getPlayerNames(): string[]` - returns sorted list
+- This allows easy updates to player roster without code changes
 
-### 2. Create Theme Storage Utility (`src/utils/themeSettings.ts`)
+### 2. Update PlayerForm Name Field (`src/components/PlayerForm.tsx`)
 
-- Similar pattern to `devSettings.ts` but for user-facing preferences
-- Functions:
-  - `getThemeMode(): 'light' | 'dark'` - retrieve from localStorage, default to 'light'
-  - `setThemeMode(mode: 'light' | 'dark'): void` - persist to localStorage
-  - `toggleThemeMode(): 'light' | 'dark'` - switch and return new mode
-- localStorage key: `'KM-THEME-VALUE'`
+**Change:** Name field from `TextField` to `Autocomplete`
 
-### 3. Create Theme Toggle Component (`src/components/ThemeToggle.tsx`)
+- Replace `TextField` with `Autocomplete` for player name input
+- Options: predefined player list from `playerNames.ts`
+- Allow free-text input (not restricted to list)
+- Matching: fuzzy match on typed text
+- Add helper text: "Select from existing or enter new"
 
-- Icon button component displaying current theme state
-- Use `@mui/icons-material/Brightness4` (moon) or `@mui/icons-material/Brightness7` (sun)
-- Props: `onToggle: (mode: 'light' | 'dark') => void` callback
-- Accessible tooltip: "Switch to dark/light mode"
+### 3. Update Numeric Field Handling (`src/components/PlayerForm.tsx`)
 
-### 4. Update App Root (`src/App.tsx`)
+**Fields affected:** Awards, Milestones, Greeneries, Cities, Victory Points
 
-- Add state: `const [themeMode, setThemeMode] = useState<'light' | 'dark'>(() => getThemeMode())`
-- Pass `onToggle` handler to `ThemeToggle` component
-- On toggle: update state + call `setThemeMode()` to persist
-- Position toggle button in AppBar (before DeveloperToolbar)
+- Change validation: allow `0` and empty string (both default to `0`)
+- Update input: allow clearing fields completely (not `min: 0` constraint blocking empty)
+- Adjust `onChange`: treat empty as `0` during computation
+- Update validation error messages to reflect new behavior
 
-### 5. Update Theme Provider (`src/main.tsx`)
+**Current validation:**
 
-- Move `ThemeProvider` logic into `App.tsx` (theme depends on app state)
-- Pass dynamic theme based on current mode: `theme={getTheme(themeMode)}`
+```
+if (p.awards < 0 || p.awards > 15) e.awards = 'Awards must be 0..15';
+```
 
-### 6. Testing Strategy
+**Updated logic:**
 
-**Unit Tests (Tester Agent):**
+- Empty field = `0` (no validation error)
+- Can explicitly delete (backspace) to clear = becomes `0`
+- Invalid input (non-numeric) rejected
 
-- `src/utils/__tests__/themeSettings.test.ts` - test localStorage read/write/toggle
-- `src/components/__tests__/ThemeToggle.test.tsx` - test button renders, click triggers callback
-- `src/components/__tests__/App.test.tsx` - verify theme state initialization from localStorage
+### 4. Fix Mobile Responsiveness (`src/components/PlayerForm.tsx`)
 
-**E2E Tests (Tester Agent):**
+**Current issue:** Grid columns cause horizontal overflow on mobile
 
-- `tests/e2e/theme-toggle.spec.ts`:
-  - Login, toggle theme, verify UI color changes (AppBar background)
-  - Refresh page, verify theme persists
-  - Toggle back, verify localStorage updated
+- Audit Grid `xs={12} md={6}` breakpoints
+- Ensure all fields are `xs={12}` (full width on mobile)
+- Review spacing/padding for smaller screens
+- Add `sx={{ overflowX: 'hidden' }}` to parent containers if needed
 
-### 7. Documentation Updates
+**Specific changes:**
 
-- Update `README.md` - add feature to list
-- Update `.github/copilot-instructions.md` - document theme system architecture
+- Name & Corporation: change `md={6}` to `xs={12} sm={6} md={6}`
+- Stats fields (Terraforming, Awards, etc.): ensure responsive
+- Total/Rank fields: ensure proper mobile layout
+
+### 5. Create CSV Import Component (`src/utils/csvImporter.ts`)
+
+**CSV Format expected:**
+
+```
+Player,TerraformingRating,Awards,Milestones,Greenery,City,VictoryPoints,Total
+Ajvo,55,9,5,3,5,4,81
+TheSeccol,33,12,5,3,7,14,74
+petman13,42,2,5,5,5,11,70
+```
+
+**Functions:**
+
+- `parseCSV(content: string): { player: PlayerData; parseErrors: string[] }[]`
+  - Parse CSV line by line
+  - Map columns: Player → name, Greenery → greeneries, City → cities
+  - Skip header row
+  - Return array of parsed players + any parsing errors
+  - Validation: non-numeric values, missing required fields
+
+- `validateImportedPlayers(players: PlayerData[]): Record<string, string[]>`
+  - Check for duplicate names
+  - Check for duplicate corporations (if corp required)
+  - Check numeric ranges (awards 0-15, milestones step 5, etc.)
+  - Return errors keyed by player index or name
+
+### 6. Add CSV Import Dialog (`src/components/CSVImportDialog.tsx`)
+
+**UI:**
+
+- Dialog with file input (`<input type="file" accept=".csv" />`)
+- Preview table: show parsed players from CSV
+- Display parsing errors (if any) before preview
+- Buttons: Cancel, Import (replaces current players)
+
+**Behavior:**
+
+- User clicks "Import from CSV" button
+- Selects `.csv` file
+- Preview players in modal
+- User reviews and clicks "Import"
+- Dialog closes, dialog form updates with imported players
+- Show any validation warnings (e.g., "Rank will be auto-calculated")
+
+### 7. Update SubmitGameDialog (`src/components/SubmitGameDialog.tsx`)
+
+**Add CSV Import:**
+
+- Import new component `CSVImportDialog`
+- Add state: `const [importOpen, setImportOpen] = useState(false)`
+- Add "Import from CSV" button next to "Add player" in DialogActions
+- Import button onclick: `setImportOpen(true)`
+- `CSVImportDialog` callback: receives imported players array
+- On import: `setPlayers(importedPlayers)` (replaces all current players)
+
+**Button layout:**
+
+```
+[Import from CSV]  [Add player]  ...  [Cancel] [Save]
+```
+
+### 8. Testing Strategy
+
+**Unit Tests:**
+
+- `src/utils/__tests__/playerNames.test.ts` - verify player list export
+- `src/utils/__tests__/csvImporter.test.ts` - test CSV parsing, validation
+- `src/components/__tests__/PlayerForm.test.tsx` - test name autocomplete, numeric field clearing
+- `src/components/__tests__/CSVImportDialog.test.tsx` - test file upload, preview, import
+- `src/components/__tests__/SubmitGameDialog.test.tsx` - test CSV import integration
+
+**E2E Tests:**
+
+- `tests/e2e/csv-import.spec.ts`:
+  - Login → open Submit Game
+  - Click "Import from CSV"
+  - Upload valid CSV file
+  - Verify preview matches expected data
+  - Click "Import"
+  - Verify players populated in form
+  - Submit game, verify save works
+
+- `tests/e2e/player-name-combobox.spec.ts`:
+  - Open Submit Game
+  - Click player name field
+  - Type "The" → verify "TheSeccol" appears in dropdown
+  - Select "TheSeccol"
+  - Verify name is populated
+  - Try entering new name not in list → verify accepted
+
+- `tests/e2e/mobile-responsive.spec.ts`:
+  - Set viewport to mobile (375px width)
+  - Open Submit Game dialog
+  - Verify no horizontal scrolling
+  - Verify all fields visible and usable on mobile
+  - Fill form completely → verify submit works
+
+### 9. Documentation Updates
+
+- Update `README.md` - mention CSV import feature
+- Add CSV format example in `README.md`
+- Update `TESTING.md` - document CSV import test data
 
 ## Technical Decisions
 
-**localStorage Choice:**
+**Why Autocomplete for Names:**
 
-- ✅ No Firebase quota/cost concerns
-- ✅ Instant read/write, no network delay
-- ✅ Simpler implementation
-- ✅ Standard pattern for UI preferences
-- ⚠️ Caveat: Preference doesn't sync across devices (acceptable)
+- ✅ Quick selection from common players
+- ✅ Still allows new names (not restricted)
+- ✅ Better UX than plain text input
+- ✅ Matches corp Autocomplete pattern already in code
 
-**Architecture:**
+**Why CSV Import:**
 
-- Keep state in `App.tsx` initially (simple, minimal prop drilling)
-- Avoid Context API overkill for single toggle use case
+- ✅ Bulk entry for multiple players (faster than form filling)
+- ✅ Supports data from external sources
+- ✅ User validates before submit (safe)
+- ⚠️ Ranks auto-calculated (user must understand this)
+
+**Empty-to-Zero Pattern:**
+
+- ✅ Matches typical spreadsheet behavior
+- ✅ Allows quick data entry (skip optional zero fields)
+- ⚠️ Requires clear UI messaging in helpers
+
+**Responsive Grid:**
+
+- ✅ MUI Grid breakpoints: `xs`, `sm`, `md` for mobile-first
+- ✅ Avoid fixed widths that cause overflow
+- ✅ Test on actual mobile devices (375px, 768px, etc.)
 
 ## Acceptance Criteria
 
-- [x] User can click theme toggle button in AppBar
-- [x] UI switches between light and dark mode immediately
-- [x] Theme preference persists in localStorage
-- [x] On app reload/login, last selected theme is applied
-- [x] Toggle button icon reflects current theme (sun for light, moon for dark)
-- [x] All components respect theme (MUI's `CssBaseline` handles most)
-- [x] Unit tests cover theme utilities and component
-- [x] E2E test verifies persistence across page reloads
-- [x] No console errors or warnings related to theme switching
+- [x] Player name field is Autocomplete with predefined options shown
+- [x] Can select from predefined players or enter new name
+- [x] Empty numeric fields (Awards, Greeneries, etc.) default to `0`
+- [x] Can explicitly clear numeric fields without validation error
+- [x] Form displays without horizontal scroll on mobile (375px viewport)
+- [x] All form fields visible and usable on mobile
+- [x] "Import from CSV" button appears next to "Add player"
+- [x] CSV import dialog shows file upload and preview
+- [x] Importing valid CSV populates player form correctly
+- [x] Invalid CSV shows parsing errors with line numbers
+- [x] Unit tests pass for all utilities and components
+- [x] E2E tests verify CSV import, name combobox, mobile layout
+- [x] No console errors or warnings
+- [x] Documentation updated with CSV format and examples
 
 ## Files to Create
 
-- `src/utils/themeSettings.ts`
-- `src/components/ThemeToggle.tsx`
-- `src/utils/__tests__/themeSettings.test.ts`
-- `src/components/__tests__/ThemeToggle.test.tsx`
-- `tests/e2e/theme-toggle.spec.ts`
+- `src/utils/playerNames.ts` - predefined player list
+- `src/utils/csvImporter.ts` - CSV parsing and validation
+- `src/components/CSVImportDialog.tsx` - CSV import UI
+- `src/utils/__tests__/playerNames.test.ts`
+- `src/utils/__tests__/csvImporter.test.ts`
+- `src/components/__tests__/CSVImportDialog.test.tsx`
+- `tests/e2e/csv-import.spec.ts`
+- `tests/e2e/player-name-combobox.spec.ts`
+- `tests/e2e/mobile-responsive.spec.ts`
 
 ## Files to Modify
 
-- `src/theme.ts` - expand to support light/dark variants
-- `src/App.tsx` - add theme state and toggle button
-- `src/main.tsx` - adjust ThemeProvider setup
-- `README.md` - document new feature
-- `.github/copilot-instructions.md` - update architecture section
+- `src/components/PlayerForm.tsx` - name autocomplete, numeric field logic, responsive grid
+- `src/components/SubmitGameDialog.tsx` - add CSV import button and dialog
+- `README.md` - document CSV format and feature
+- `TESTING.md` - add CSV import test instructions
 
 ## TDD Workflow
 
-1. **Tester Agent**: Write unit tests for `themeSettings.ts` utility
-2. **Coder/User**: Implement `themeSettings.ts` to pass tests
-3. **Tester Agent**: Write unit tests for `ThemeToggle.tsx` component
-4. **Coder/User**: Implement `ThemeToggle.tsx` to pass tests
-5. **Tester Agent**: Write tests for theme integration in `App.tsx`
-6. **Coder/User**: Update `theme.ts`, `App.tsx`, and `main.tsx`
-7. **Tester Agent**: Write E2E tests for full theme toggle flow
-8. **Coder/User**: Verify all tests pass, update documentation
+1. **Tester Agent**: Write tests for `playerNames.ts` utility
+2. **Coder/User**: Implement `playerNames.ts`
+3. **Tester Agent**: Write tests for `csvImporter.ts` (parsing, validation)
+4. **Coder/User**: Implement `csvImporter.ts`
+5. **Tester Agent**: Write tests for PlayerForm name field changes
+6. **Coder/User**: Update PlayerForm (Autocomplete, numeric field handling, responsive grid)
+7. **Tester Agent**: Write tests for `CSVImportDialog` component
+8. **Coder/User**: Implement `CSVImportDialog`
+9. **Tester Agent**: Write tests for SubmitGameDialog CSV integration
+10. **Coder/User**: Update SubmitGameDialog with CSV import button
+11. **Tester Agent**: Write E2E tests (CSV import, name combobox, mobile)
+12. **Coder/User**: Verify all tests pass, update documentation

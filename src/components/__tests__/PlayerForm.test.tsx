@@ -12,6 +12,9 @@ vi.mock('../../data/corporations', () => ({
     { name: 'Credicor', key: 'credicor', color: '#0000ff', expansion: 'base' },
   ],
 }));
+vi.mock('../../utils/playerNames', () => ({
+  getPlayerNames: () => ['TheSeccol', 'petman13', 'Ajvo'],
+}));
 
 describe('PlayerForm', () => {
   const mockOnChange = vi.fn();
@@ -77,16 +80,44 @@ describe('PlayerForm', () => {
   });
 
   it('calls onChange when name is modified', async () => {
+    const user = userEvent.setup();
     render(<StatefulPlayerForm initialPlayer={defaultPlayer} onChangeProp={mockOnChange} />);
 
     const nameInput = screen.getByLabelText(/name/i);
-    fireEvent.change(nameInput, { target: { value: 'John' } });
+    await user.click(nameInput);
+    await user.type(nameInput, 'John');
+    await user.tab();
 
     expect(mockOnChange).toHaveBeenCalled();
     // Verify the controlled input cycle worked by checking the input value
     // This implies onChange was called, state updated, and new prop passed down
     await waitFor(() => {
       expect(screen.getByLabelText(/name/i)).toHaveValue('John');
+    });
+  });
+
+  it('shows autocomplete options for known players and allows free text', async () => {
+    const user = userEvent.setup();
+    render(<StatefulPlayerForm initialPlayer={defaultPlayer} onChangeProp={mockOnChange} />);
+
+    const nameInput = screen.getByLabelText(/name/i);
+    await user.click(nameInput);
+    await user.type(nameInput, 'The');
+
+    const option = await screen.findByRole('option', { name: /theseccol/i });
+    expect(option).toBeVisible();
+    await user.click(option);
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/name/i)).toHaveValue('TheSeccol');
+    });
+
+    await user.clear(nameInput);
+    await user.type(nameInput, 'New Challenger');
+    await user.tab();
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/name/i)).toHaveValue('New Challenger');
     });
   });
 
@@ -101,6 +132,28 @@ describe('PlayerForm', () => {
     // Verify by checking the Total input field value
     await waitFor(() => {
       expect(screen.getByLabelText(/total/i)).toHaveValue(25);
+    });
+  });
+
+  it('treats cleared numeric fields as zero and keeps total in sync', async () => {
+    const player: PlayerData = {
+      ...defaultPlayer,
+      terraformingRating: 10,
+      awards: 4,
+      total: 14,
+    };
+
+    render(<StatefulPlayerForm initialPlayer={player} onChangeProp={mockOnChange} />);
+
+    const awardsInput = screen.getByLabelText(/awards/i);
+    await userEvent.clear(awardsInput);
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/awards/i)).toHaveValue(null);
+    });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/total/i)).toHaveValue(14);
     });
   });
 

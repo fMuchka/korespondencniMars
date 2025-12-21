@@ -3,6 +3,7 @@ import { db, USE_FIREBASE_EMULATOR } from '../firebase';
 import { getUseMockSubmit } from '../dev/devSettings';
 import { collection, addDoc } from 'firebase/firestore';
 import PlayerForm, { PlayerData } from './PlayerForm';
+import CSVImportDialog from './CSVImportDialog';
 import {
   Dialog,
   DialogTitle,
@@ -38,6 +39,7 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
   const [players, setPlayers] = useState<PlayerData[]>([emptyPlayer('p-1')]);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, Record<string, string>>>({});
+  const [csvImportOpen, setCsvImportOpen] = useState(false);
 
   const computeRanks = (items: PlayerData[]) => {
     // assign ranks based on total (descending). Return new array in original order with ranks set.
@@ -73,6 +75,10 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
     setPlayers((s) => syncTotalsAndRanks([...s, emptyPlayer(`p-${Date.now()}`)]));
   const removePlayer = (id: string) =>
     setPlayers((s) => syncTotalsAndRanks(s.filter((p) => p.id !== id)));
+
+  const handleImportCSV = (importedPlayers: PlayerData[]) => {
+    setPlayers(syncTotalsAndRanks(importedPlayers));
+  };
 
   const updatePlayer = (id: string, p: PlayerData) =>
     setPlayers((s) => syncTotalsAndRanks(s.map((x) => (x.id === id ? p : x))));
@@ -249,7 +255,21 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
   };
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="md">
+    <Dialog
+      open
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      PaperProps={{
+        sx: {
+          width: '100%',
+          maxWidth: '100%',
+          margin: '16px',
+          overflowX: 'hidden',
+          maxHeight: '90vh',
+        },
+      }}
+    >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography variant="h6">Submit Game</Typography>
         <IconButton onClick={onClose} size="small">
@@ -257,8 +277,8 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
         </IconButton>
       </DialogTitle>
 
-      <DialogContent dividers>
-        <Stack spacing={2}>
+      <DialogContent dividers sx={{ overflowX: 'hidden' }}>
+        <Stack spacing={2} sx={{ overflowX: 'hidden' }}>
           {players.map((p: PlayerData) => (
             <PlayerForm
               key={p.id}
@@ -309,9 +329,14 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
       )}
 
       <DialogActions sx={{ justifyContent: 'space-between', px: 3, pb: 2 }}>
-        <Button startIcon={<Add />} onClick={addPlayer} color="primary">
-          Add player
-        </Button>
+        <Stack direction="row" spacing={1}>
+          <Button startIcon={<Add />} onClick={() => setCsvImportOpen(true)} color="primary">
+            Import from CSV
+          </Button>
+          <Button startIcon={<Add />} onClick={addPlayer} color="primary">
+            Add player
+          </Button>
+        </Stack>
 
         <div style={{ display: 'flex', gap: 8 }}>
           <Button onClick={onClose}>Cancel</Button>
@@ -329,6 +354,12 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
           </Button>
         </div>
       </DialogActions>
+
+      <CSVImportDialog
+        open={csvImportOpen}
+        onClose={() => setCsvImportOpen(false)}
+        onImport={handleImportCSV}
+      />
     </Dialog>
   );
 };
