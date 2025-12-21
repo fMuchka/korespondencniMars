@@ -16,6 +16,7 @@ import {
   TableHead,
   TableRow,
   CircularProgress,
+  useTheme,
 } from '@mui/material';
 
 type CSVImportDialogProps = {
@@ -25,6 +26,7 @@ type CSVImportDialogProps = {
 };
 
 const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImport }) => {
+  const theme = useTheme();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [parsedPlayers, setParsedPlayers] = useState<PlayerData[]>([]);
   const [parseErrors, setParseErrors] = useState<Record<string, string[]>>({});
@@ -157,7 +159,7 @@ const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImpo
             <Box sx={{ overflowX: 'auto' }}>
               <Table size="small">
                 <TableHead>
-                  <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+                  <TableRow sx={{ backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : '#f5f5f5' }}>
                     <TableCell>Name</TableCell>
                     <TableCell align="right">TR</TableCell>
                     <TableCell align="right">Awards</TableCell>
