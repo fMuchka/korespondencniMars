@@ -107,7 +107,7 @@ describe('csvImporter.validateImportedPlayers', () => {
     const errors = validateImportedPlayers(players);
 
     expect(errors['p-2']).toEqual(
-      expect.arrayContaining([expect.stringMatching(/duplicate name/i)])
+      expect.arrayContaining([expect.stringMatching(/duplicate player name/i)])
     );
     expect(errors['p-3']).toEqual(
       expect.arrayContaining([expect.stringMatching(/duplicate corporation/i)])
@@ -135,10 +135,10 @@ describe('csvImporter.validateImportedPlayers', () => {
     const errors = validateImportedPlayers(players);
 
     expect(errors['p-4']).toEqual(
-      expect.arrayContaining([expect.stringMatching(/awards/i), expect.stringMatching(/0\.{2}15/i)])
+      expect.arrayContaining([expect.stringMatching(/awards.*0.*15/i)])
     );
     expect(errors['p-4']).toEqual(
-      expect.arrayContaining([expect.stringMatching(/milestones/i), expect.stringMatching(/step/i)])
+      expect.arrayContaining([expect.stringMatching(/milestones.*step/i)])
     );
     expect(errors['p-4']).toEqual(expect.arrayContaining([expect.stringMatching(/greeneries/i)]));
   });

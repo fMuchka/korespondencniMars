@@ -1,5 +1,4 @@
-import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '../../test-utils';
 import CSVImportDialog from '../CSVImportDialog';
@@ -28,14 +27,10 @@ const mockParseRows = [
   },
 ];
 
-vi.mock(
-  '../../utils/csvImporter',
-  () => ({
-    parseCSV: vi.fn(() => mockParseRows),
-    validateImportedPlayers: vi.fn(() => ({})),
-  }),
-  { virtual: true }
-);
+vi.mock('../../utils/csvImporter', () => ({
+  parseCSV: vi.fn(() => mockParseRows),
+  validateImportedPlayers: vi.fn(() => ({})),
+}));
 
 const mockOnClose = vi.fn();
 const mockOnImport = vi.fn();
@@ -48,8 +43,11 @@ describe('CSVImportDialog', () => {
   it('renders file input and preview after upload', async () => {
     render(<CSVImportDialog open onClose={mockOnClose} onImport={mockOnImport} />);
 
-    const fileInput = screen.getByLabelText(/csv/i);
+    const fileInput = screen.getByTestId('csv-file-input');
     const file = new File(['csv-content'], 'players.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'text', {
+      value: async () => 'csv-content',
+    });
 
     await userEvent.upload(fileInput, file);
 
@@ -61,7 +59,7 @@ describe('CSVImportDialog', () => {
   });
 
   it('shows parsing errors before enabling import', async () => {
-    const parseCSV = (await import('../../utils/csvImporter')).parseCSV as unknown as vi.Mock;
+    const parseCSV = (await import('../../utils/csvImporter')).parseCSV as unknown as Mock;
     parseCSV.mockReturnValueOnce([
       {
         player: mockPlayers[0],
@@ -71,8 +69,11 @@ describe('CSVImportDialog', () => {
 
     render(<CSVImportDialog open onClose={mockOnClose} onImport={mockOnImport} />);
 
-    const fileInput = screen.getByLabelText(/csv/i);
+    const fileInput = screen.getByTestId('csv-file-input');
     const file = new File(['bad'], 'players.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'text', {
+      value: async () => 'bad',
+    });
     await userEvent.upload(fileInput, file);
 
     await waitFor(() => {
@@ -85,8 +86,11 @@ describe('CSVImportDialog', () => {
   it('calls onImport with parsed players when import is clicked', async () => {
     render(<CSVImportDialog open onClose={mockOnClose} onImport={mockOnImport} />);
 
-    const fileInput = screen.getByLabelText(/csv/i);
+    const fileInput = screen.getByTestId('csv-file-input');
     const file = new File(['csv-content'], 'players.csv', { type: 'text/csv' });
+    Object.defineProperty(file, 'text', {
+      value: async () => 'csv-content',
+    });
     await userEvent.upload(fileInput, file);
 
     const importBtn = await screen.findByRole('button', { name: /import/i });
