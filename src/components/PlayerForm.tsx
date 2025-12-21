@@ -95,10 +95,15 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
 
   return (
     <Box
-      sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1 }}
+      sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1, overflowX: 'hidden' }}
       data-testid={`player-form-${player.id}`}
     >
-      <Grid container spacing={1} alignItems="center">
+      <Grid
+        container
+        spacing={1}
+        alignItems="center"
+        sx={{ maxWidth: '100%', overflowX: 'hidden' }}
+      >
         <Grid item xs={10}>
           <Typography variant="subtitle1">{player.name || 'New player'}</Typography>
         </Grid>

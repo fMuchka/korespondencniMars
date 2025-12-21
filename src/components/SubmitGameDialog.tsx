@@ -255,7 +255,21 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
   };
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="md">
+    <Dialog
+      open
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      PaperProps={{
+        sx: {
+          width: '100%',
+          maxWidth: '100%',
+          margin: '16px',
+          overflowX: 'hidden',
+          maxHeight: '90vh',
+        },
+      }}
+    >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography variant="h6">Submit Game</Typography>
         <IconButton onClick={onClose} size="small">
@@ -263,8 +277,8 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
         </IconButton>
       </DialogTitle>
 
-      <DialogContent dividers>
-        <Stack spacing={2}>
+      <DialogContent dividers sx={{ overflowX: 'hidden' }}>
+        <Stack spacing={2} sx={{ overflowX: 'hidden' }}>
           {players.map((p: PlayerData) => (
             <PlayerForm
               key={p.id}

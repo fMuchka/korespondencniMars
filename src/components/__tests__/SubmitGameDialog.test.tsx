@@ -35,23 +35,27 @@ vi.mock('firebase/firestore', async () => {
   };
 });
 
-vi.mock(
-  '../CSVImportDialog',
-  () => ({
-    default: ({ open, onImport, onClose }: { open: boolean; onImport: any; onClose: any }) => {
-      if (!open) return null;
-      return (
-        <div data-testid="csv-import-dialog">
-          <button onClick={() => onImport([{ id: 'import-1', name: 'CSV Player' }])}>
-            Confirm Import
-          </button>
-          <button onClick={onClose}>Cancel</button>
-        </div>
-      );
-    },
-  }),
-  { virtual: true }
-);
+vi.mock('../CSVImportDialog', () => ({
+  default: ({
+    open,
+    onImport,
+    onClose,
+  }: {
+    open: boolean;
+    onImport: ([{ id, name }]: { id: string; name: string }[]) => void;
+    onClose: () => void;
+  }) => {
+    if (!open) return null;
+    return (
+      <div data-testid="csv-import-dialog">
+        <button onClick={() => onImport([{ id: 'import-1', name: 'CSV Player' }])}>
+          Confirm Import
+        </button>
+        <button onClick={onClose}>Cancel</button>
+      </div>
+    );
+  },
+}));
 
 describe('SubmitGameDialog', () => {
   const mockOnClose = vi.fn();
