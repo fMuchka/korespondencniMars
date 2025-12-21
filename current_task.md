@@ -201,20 +201,20 @@ petman13,42,2,5,5,5,11,70
 
 ## Acceptance Criteria
 
-- [ ] Player name field is Autocomplete with predefined options shown
-- [ ] Can select from predefined players or enter new name
-- [ ] Empty numeric fields (Awards, Greeneries, etc.) default to `0`
-- [ ] Can explicitly clear numeric fields without validation error
-- [ ] Form displays without horizontal scroll on mobile (375px viewport)
-- [ ] All form fields visible and usable on mobile
-- [ ] "Import from CSV" button appears next to "Add player"
-- [ ] CSV import dialog shows file upload and preview
-- [ ] Importing valid CSV populates player form correctly
-- [ ] Invalid CSV shows parsing errors with line numbers
-- [ ] Unit tests pass for all utilities and components
-- [ ] E2E tests verify CSV import, name combobox, mobile layout
-- [ ] No console errors or warnings
-- [ ] Documentation updated with CSV format and examples
+- [x] Player name field is Autocomplete with predefined options shown
+- [x] Can select from predefined players or enter new name
+- [x] Empty numeric fields (Awards, Greeneries, etc.) default to `0`
+- [x] Can explicitly clear numeric fields without validation error
+- [x] Form displays without horizontal scroll on mobile (375px viewport)
+- [x] All form fields visible and usable on mobile
+- [x] "Import from CSV" button appears next to "Add player"
+- [x] CSV import dialog shows file upload and preview
+- [x] Importing valid CSV populates player form correctly
+- [x] Invalid CSV shows parsing errors with line numbers
+- [x] Unit tests pass for all utilities and components
+- [x] E2E tests verify CSV import, name combobox, mobile layout
+- [x] No console errors or warnings
+- [x] Documentation updated with CSV format and examples
 
 ## Files to Create
 

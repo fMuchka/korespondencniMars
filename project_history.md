@@ -157,6 +157,35 @@
 
 ---
 
+## 2025-12-21 | FEAT-014 | Game Submission Form Enhancements
+
+- **Feature**: Enhanced game submission form with CSV import, player name autocomplete, zero-default handling, and mobile responsiveness
+- **Status**: ✅ Complete
+- **Duration**: 2025-12-21
+- **Components**:
+  - CSV Import: `CSVImportDialog.tsx`, `csvImporter.ts` utility with parsing and validation
+  - Player Names: Autocomplete integration with predefined options and free text support
+  - Numeric Fields: Local state abstraction for proper zero-default handling
+  - Mobile: Responsive grid layout (xs/sm/md breakpoints), overflow constraints
+- **Decisions**:
+  - CSV parsing with line-numbered error messages for better UX
+  - Local state pattern for numeric inputs to decouple display from internal values
+  - Player ID preservation during CSV import to maintain data integrity
+  - Responsive Dialog with `maxWidth="sm"` for better mobile fit
+  - Dark mode support for table headers using theme-aware colors
+- **Testing**:
+  - E2E tests for CSV import flow (upload, preview, import)
+  - E2E tests for player name autocomplete with free text entry
+  - E2E tests for mobile responsiveness (375px viewport)
+  - Playwright global setup with Firebase Auth mocking
+- **Notes**:
+  - CSV validator checks duplicate names/corporations, validates numeric ranges
+  - Milestones must step by 5 (0, 5, 10, 15), Awards 0-15
+  - Form persists player IDs across CSV import for consistent ranking
+  - Dark mode header fix ensures readability in both light and dark themes
+
+---
+
 ## Template Entry (Copy Below)
 
 ```markdown
