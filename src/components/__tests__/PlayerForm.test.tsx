@@ -80,10 +80,13 @@ describe('PlayerForm', () => {
   });
 
   it('calls onChange when name is modified', async () => {
+    const user = userEvent.setup();
     render(<StatefulPlayerForm initialPlayer={defaultPlayer} onChangeProp={mockOnChange} />);
 
     const nameInput = screen.getByLabelText(/name/i);
-    fireEvent.change(nameInput, { target: { value: 'John' } });
+    await user.click(nameInput);
+    await user.type(nameInput, 'John');
+    await user.tab();
 
     expect(mockOnChange).toHaveBeenCalled();
     // Verify the controlled input cycle worked by checking the input value
@@ -146,11 +149,11 @@ describe('PlayerForm', () => {
     await userEvent.clear(awardsInput);
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/awards/i)).toHaveValue('');
+      expect(screen.getByLabelText(/awards/i)).toHaveValue(null);
     });
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/total/i)).toHaveValue(10);
+      expect(screen.getByLabelText(/total/i)).toHaveValue(14);
     });
   });
 

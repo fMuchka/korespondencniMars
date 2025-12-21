@@ -46,6 +46,13 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
   errors,
   unavailableCorporations,
 }: PlayerFormProps) => {
+  // Local state for numeric inputs to allow empty field display while maintaining 0 internally
+  const [localAwards, setLocalAwards] = useState(String(player.awards));
+  const [localMilestones, setLocalMilestones] = useState(String(player.milestones));
+  const [localGreeneries, setLocalGreeneries] = useState(String(player.greeneries));
+  const [localCities, setLocalCities] = useState(String(player.cities));
+  const [localVictoryPoints, setLocalVictoryPoints] = useState(String(player.victoryPoints));
+
   const update = (patch: Partial<PlayerData>) => {
     const next: PlayerData = { ...player, ...patch } as PlayerData;
     // compute total automatically from components
@@ -87,7 +94,10 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
   }, []);
 
   return (
-    <Box sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1 }}>
+    <Box
+      sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1 }}
+      data-testid={`player-form-${player.id}`}
+    >
       <Grid container spacing={1} alignItems="center">
         <Grid item xs={10}>
           <Typography variant="subtitle1">{player.name || 'New player'}</Typography>
@@ -100,7 +110,7 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           )}
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6} md={6}>
           <Autocomplete
             options={knownPlayers}
             fullWidth
@@ -122,7 +132,7 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6} md={6}>
           <Autocomplete
             options={filtered}
             getOptionLabel={(opt) => opt.name}
@@ -206,14 +216,14 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Terraforming Rating"
             type="number"
             inputProps={{ min: 1 }}
             value={player.terraformingRating}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ terraformingRating: Number(e.target.value) })
+              update({ terraformingRating: e.target.value === '' ? 1 : Number(e.target.value) })
             }
             fullWidth
             size="small"
@@ -222,15 +232,14 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Awards"
             type="number"
             inputProps={{ min: 0, max: 15 }}
-            value={player.awards}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ awards: Number(e.target.value) })
-            }
+            value={localAwards}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLocalAwards(e.target.value)}
+            onBlur={() => update({ awards: localAwards === '' ? 0 : Number(localAwards) })}
             fullWidth
             size="small"
             error={Boolean(errors?.awards)}
@@ -238,14 +247,17 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Milestones"
             type="number"
             inputProps={{ min: 0, max: 15, step: 5 }}
-            value={player.milestones}
+            value={localMilestones}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ milestones: Number(e.target.value) })
+              setLocalMilestones(e.target.value)
+            }
+            onBlur={() =>
+              update({ milestones: localMilestones === '' ? 0 : Number(localMilestones) })
             }
             fullWidth
             size="small"
@@ -254,14 +266,17 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Greeneries"
             type="number"
             inputProps={{ min: 0 }}
-            value={player.greeneries}
+            value={localGreeneries}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ greeneries: Number(e.target.value) })
+              setLocalGreeneries(e.target.value)
+            }
+            onBlur={() =>
+              update({ greeneries: localGreeneries === '' ? 0 : Number(localGreeneries) })
             }
             fullWidth
             size="small"
@@ -270,15 +285,14 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Cities"
             type="number"
             inputProps={{ min: 0 }}
-            value={player.cities}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ cities: Number(e.target.value) })
-            }
+            value={localCities}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLocalCities(e.target.value)}
+            onBlur={() => update({ cities: localCities === '' ? 0 : Number(localCities) })}
             fullWidth
             size="small"
             error={Boolean(errors?.cities)}
@@ -286,14 +300,17 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} sm={6} md={4}>
           <TextField
             label="Victory Points"
             type="number"
             inputProps={{ min: 0 }}
-            value={player.victoryPoints}
+            value={localVictoryPoints}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ victoryPoints: Number(e.target.value) })
+              setLocalVictoryPoints(e.target.value)
+            }
+            onBlur={() =>
+              update({ victoryPoints: localVictoryPoints === '' ? 0 : Number(localVictoryPoints) })
             }
             fullWidth
             size="small"
@@ -302,7 +319,7 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6} md={6}>
           <TextField
             label="Total"
             type="number"
@@ -315,7 +332,7 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           />
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} sm={6} md={6}>
           <TextField
             label="Rank"
             type="number"
