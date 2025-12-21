@@ -10,8 +10,10 @@ import {
   Typography,
   Chip,
   InputAdornment,
+  AutocompleteRenderInputParams,
 } from '@mui/material';
 import { Delete } from '@mui/icons-material';
+import { getPlayerNames } from '../utils/playerNames';
 
 export type PlayerData = {
   id: string;
@@ -80,6 +82,10 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
     (c) => c.name === player.corporation || c.key === player.corporation
   );
 
+  const knownPlayers = useMemo(() => {
+    return getPlayerNames();
+  }, []);
+
   return (
     <Box sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1 }}>
       <Grid container spacing={1} alignItems="center">
@@ -95,14 +101,24 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
         </Grid>
 
         <Grid item xs={12} md={6}>
-          <TextField
-            label="Name"
-            value={player.name}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => update({ name: e.target.value })}
+          <Autocomplete
+            options={knownPlayers}
             fullWidth
+            value={player.name}
             size="small"
-            error={Boolean(errors?.name)}
-            helperText={errors?.name}
+            onChange={(_e, value) => update({ name: value ?? '' })}
+            renderInput={(params: AutocompleteRenderInputParams): React.ReactNode => (
+              <TextField
+                {...params}
+                label="Name"
+                error={Boolean(errors?.name)}
+                helperText={errors?.name}
+                value={player.name}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  update({ name: e.target.value })
+                }
+              />
+            )}
           />
         </Grid>
 
