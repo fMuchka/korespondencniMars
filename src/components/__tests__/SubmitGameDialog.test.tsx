@@ -35,6 +35,24 @@ vi.mock('firebase/firestore', async () => {
   };
 });
 
+vi.mock(
+  '../CSVImportDialog',
+  () => ({
+    default: ({ open, onImport, onClose }: { open: boolean; onImport: any; onClose: any }) => {
+      if (!open) return null;
+      return (
+        <div data-testid="csv-import-dialog">
+          <button onClick={() => onImport([{ id: 'import-1', name: 'CSV Player' }])}>
+            Confirm Import
+          </button>
+          <button onClick={onClose}>Cancel</button>
+        </div>
+      );
+    },
+  }),
+  { virtual: true }
+);
+
 describe('SubmitGameDialog', () => {
   const mockOnClose = vi.fn();
   const mockOnSave = vi.fn();
@@ -112,6 +130,27 @@ describe('SubmitGameDialog', () => {
     // onSave should be called
     await waitFor(() => {
       expect(mockOnSave).toHaveBeenCalled();
+    });
+  });
+
+  it('imports players from CSV dialog and replaces list', async () => {
+    const user = userEvent.setup();
+    render(<SubmitGameDialog onClose={mockOnClose} onSave={mockOnSave} />);
+
+    const importBtn = screen.getByRole('button', { name: /import from csv/i });
+    await user.click(importBtn);
+
+    const dialog = await screen.findByTestId('csv-import-dialog');
+    expect(dialog).toBeInTheDocument();
+
+    await user.click(screen.getByText('Confirm Import'));
+
+    await waitFor(() => {
+      expect(screen.getAllByTestId(/player-form-/)).toHaveLength(1);
+      expect(screen.getAllByTestId(/player-form-/)[0]).toHaveAttribute(
+        'data-testid',
+        expect.stringContaining('import-1')
+      );
     });
   });
 });
