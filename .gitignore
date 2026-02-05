@@ -9,6 +9,10 @@ dist/
 # Local env files containing secrets
 .env
 .env.local
+firestore.rules
+emulator-data/
+
 
 playwright-report/
 coverage/
+test-results/

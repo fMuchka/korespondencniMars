@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 import { getPlayerNames } from '../utils/playerNames';
+import { getExpansionColor } from './helpers/expansions';
 
 export type PlayerData = {
   id: string;
@@ -161,12 +162,7 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
                   unavailableCorporations.includes(option.name) &&
                   option.name !== player.corporation
               );
-              const chipBg =
-                option.expansion === 'venus'
-                  ? '#1976d2'
-                  : option.expansion === 'prelude'
-                    ? '#43a047'
-                    : '#fb8c00';
+              const chipBg = getExpansionColor(option);
               return (
                 <Box
                   component="li"
@@ -225,10 +221,10 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           <TextField
             label="Terraforming Rating"
             type="number"
-            inputProps={{ min: 1 }}
+            inputProps={{ min: 0 }}
             value={player.terraformingRating}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ terraformingRating: e.target.value === '' ? 1 : Number(e.target.value) })
+              update({ terraformingRating: e.target.value === '' ? 0 : Number(e.target.value) })
             }
             fullWidth
             size="small"

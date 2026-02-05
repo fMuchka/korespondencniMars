@@ -18,7 +18,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
-    "emulator:setup": "tsx scripts/setup-test-user.ts"
+    "firebase:emulators": "firebase emulators:start --import=./emulator-data --export-on-exit=./emulator-data && npm run dev"
   },
   "dependencies": {
     "@emotion/react": "^11.12.1",

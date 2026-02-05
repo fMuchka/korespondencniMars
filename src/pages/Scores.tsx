@@ -24,13 +24,12 @@ import {
   TableCell,
   TableBody,
 } from '@mui/material';
-import { db, USE_FIREBASE_EMULATOR } from '../firebase';
+import { db } from '../firebase';
 import { CORPORATIONS } from '../data/corporations';
 import { collection, query, orderBy, onSnapshot, getDocs, DocumentData } from 'firebase/firestore';
-import { getUseMockSubmit } from '../dev/devSettings';
 
 type Player = { name: string; corporation: string; rank: number; total?: number };
-type GameRecord = { id?: string; players: Player[]; createdAt: string; _mock?: boolean };
+type GameRecord = { id?: string; players: Player[]; createdAt: string };
 
 ChartJS.register(
   ArcElement,
@@ -62,44 +61,9 @@ const Scores: React.FC<{ lastUpdate?: number }> = ({ lastUpdate = 0 }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const isDev = Boolean(import.meta.env.DEV);
-  const isEmulator = Boolean(USE_FIREBASE_EMULATOR);
-  const globalUseMock = getUseMockSubmit();
-  const useMock = globalUseMock !== null ? Boolean(globalUseMock) : isDev && !isEmulator;
-
   useEffect(() => {
     setLoading(true);
     setError(null);
-
-    if (useMock) {
-      try {
-        const keys: string[] = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && key.startsWith('mock-game-')) keys.push(key);
-        }
-
-        const items = keys
-          .map((k) => {
-            try {
-              const val = localStorage.getItem(k);
-              return val ? (JSON.parse(val) as GameRecord) : null;
-            } catch {
-              return null;
-            }
-          })
-          .filter(Boolean) as GameRecord[];
-
-        items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-        setGames(items);
-      } catch (e) {
-        setError('Failed to read mock games');
-      } finally {
-        setLoading(false);
-      }
-
-      return;
-    }
 
     const q = query(collection(db, 'games'), orderBy('createdAt', 'desc'));
     const unsub = onSnapshot(
@@ -112,7 +76,6 @@ const Scores: React.FC<{ lastUpdate?: number }> = ({ lastUpdate = 0 }) => {
             id: d.id,
             players: (data.players as Player[]) || [],
             createdAt: (data.createdAt as string) || new Date().toISOString(),
-            _mock: Boolean(data._mock),
           } as GameRecord;
         });
         setGames(docs);
@@ -130,7 +93,6 @@ const Scores: React.FC<{ lastUpdate?: number }> = ({ lastUpdate = 0 }) => {
                   id: d.id,
                   players: (data.players as Player[]) || [],
                   createdAt: (data.createdAt as string) || new Date().toISOString(),
-                  _mock: Boolean(data._mock),
                 } as GameRecord;
               })
             )
@@ -141,7 +103,7 @@ const Scores: React.FC<{ lastUpdate?: number }> = ({ lastUpdate = 0 }) => {
     );
 
     return () => unsub();
-  }, [useMock, lastUpdate]);
+  }, [lastUpdate]);
 
   // derive simple charts: who won most games and which corporations win most
   const playersCount = new Map<string, number>();

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { db, USE_FIREBASE_EMULATOR } from '../firebase';
-import { getUseMockSubmit } from '../dev/devSettings';
+import { db } from '../firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import PlayerForm, { PlayerData } from './PlayerForm';
 import CSVImportDialog from './CSVImportDialog';
@@ -11,8 +10,6 @@ import {
   IconButton,
   DialogContent,
   Stack,
-  FormControlLabel,
-  Checkbox,
   DialogActions,
   Button,
 } from '@mui/material';
@@ -32,7 +29,7 @@ const emptyPlayer = (id: string): PlayerData => ({
   rank: 1,
 });
 
-type GameRecord = { id?: string; players: PlayerData[]; createdAt: string; _mock?: boolean };
+type GameRecord = { id?: string; players: PlayerData[]; createdAt: string };
 type SubmitGameDialogProps = { onClose: () => void; onSave: (game: GameRecord) => void };
 
 const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) => {
@@ -187,34 +184,6 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
   };
 
   const [saving, setSaving] = useState(false);
-  // In dev we allow a mock/local submit so developers don't waste write requests.
-  // Default to mock/save-local if running in Vite dev mode; in production we always write.
-  const isDev = Boolean(import.meta.env.DEV);
-  const isEmulator = Boolean(USE_FIREBASE_EMULATOR);
-
-  // Default to mock/save-local in dev, but prefer emulator when it's active so developers can exercise it.
-  // Support a global dev setting (localStorage) that overrides the default.
-  const globalUseMock = getUseMockSubmit();
-  const [useMock, setUseMock] = useState<boolean>(
-    globalUseMock !== null ? Boolean(globalUseMock) : isDev && !isEmulator
-  );
-
-  // If global dev setting changes elsewhere (DeveloperToolbar), pick it up via storage events
-  useEffect(() => {
-    function onStorage(e: StorageEvent) {
-      if (e.key === 'dev.useMockSubmit') {
-        try {
-          const val = e.newValue;
-          if (val === null) setUseMock(isDev && !isEmulator);
-          else setUseMock(val === 'true');
-        } catch (err) {
-          // ignore
-        }
-      }
-    }
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, [isDev, isEmulator]);
 
   const submit = async () => {
     // Ensure totals/ranks are synced and there are no field errors before submitting
@@ -233,20 +202,8 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
       createdAt: new Date().toISOString(),
     };
     try {
-      if (useMock) {
-        // Simulate a local save: create a pseudo-id and call onSave without writing to Firestore
-        const fakeId = `local-${Date.now()}`;
-        // Optionally store a local copy for QA or debugging
-        try {
-          localStorage.setItem(`mock-game-${fakeId}`, JSON.stringify({ ...game, id: fakeId }));
-        } catch (e) {
-          // ignore storage issues
-        }
-        onSave({ ...game, id: fakeId, _mock: true });
-      } else {
-        const docRef = await addDoc(collection(db, 'games'), game);
-        onSave({ ...game, id: docRef.id });
-      }
+      const docRef = await addDoc(collection(db, 'games'), game);
+      onSave({ ...game, id: docRef.id });
     } catch (err) {
       setError('Failed to save game.');
     } finally {
@@ -292,35 +249,6 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
           ))}
         </Stack>
       </DialogContent>
-
-      {/* Dev-only: allow mocking posts locally so devs don't waste DB writes */}
-      {isDev && (
-        <div style={{ margin: '8px 0', fontSize: 13, color: '#444' }}>
-          {isEmulator ? (
-            <Typography variant="body2" color="text.secondary">
-              <strong>Firebase emulator detected</strong>
-              <span> — writes will go to the local emulator.</span>
-            </Typography>
-          ) : (
-            <Stack direction="row" alignItems="center" spacing={2}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={useMock}
-                    onChange={(_e: React.ChangeEvent<HTMLInputElement>, checked: boolean) =>
-                      setUseMock(checked)
-                    }
-                  />
-                }
-                label="Mock submit (local only)"
-              />
-              <Typography variant="body2" color="text.secondary">
-                When checked, saves locally — no Firestore writes.
-              </Typography>
-            </Stack>
-          )}
-        </div>
-      )}
 
       {error && (
         <DialogContent>

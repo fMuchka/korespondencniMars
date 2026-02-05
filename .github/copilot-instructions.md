@@ -22,17 +22,14 @@ React + TypeScript + Vite app for tracking Terraforming Mars correspondence game
 
 ### 2. Developer Mode Features (`src/dev/`)
 
-- **Mock Submit Mode**: Submit Game dialog can write to localStorage instead of Firestore (dev only)
-  - Toggle via checkbox in dialog or global setting via Developer Toolbar
-  - Mock saves stored as `mock-game-<timestamp>` in localStorage
-- **Developer Toolbar** (`DeveloperToolbar.tsx`): Shows emulator status badge, global mock toggle, and Mock Saves viewer
+- **Developer Toolbar** (`DeveloperToolbar.tsx`): Shows emulator status badge in dev
 - **Dev Detection**: `import.meta.env.DEV` — all dev tools hidden in production builds
 
 ### 3. State & Data Flow
 
 - **Local State First**: Use `useState` for component-specific state
 - **No Global State Library**: Small app, pass props or use Context sparingly
-- **Game Submission**: `SubmitGameDialog` → validates → writes to Firestore `games` collection OR localStorage (mock mode)
+- **Game Submission**: `SubmitGameDialog` → validates → writes to Firestore `games` collection
 - **Rankings**: Auto-calculated in `SubmitGameDialog.tsx` via `computeRanks()` based on total scores
 
 ### 4. UI & Component Conventions
@@ -79,7 +76,6 @@ React + TypeScript + Vite app for tracking Terraforming Mars correspondence game
 1. **Password reset with fake emails**: `@mars.local` addresses cannot receive reset emails
 2. **No registration in UI**: Create users in Firebase Console or backend (auth UI removed from Login)
 3. **Test utils imports**: Use `src/test-utils/` wrapper exports, not raw `@testing-library/react`
-4. **Mock submit mode**: Remember mock saves live in localStorage when enabled
 
 ## Project History
 
