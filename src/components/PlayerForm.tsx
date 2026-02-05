@@ -221,10 +221,10 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
           <TextField
             label="Terraforming Rating"
             type="number"
-            inputProps={{ min: 1 }}
+            inputProps={{ min: 0 }}
             value={player.terraformingRating}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              update({ terraformingRating: e.target.value === '' ? 1 : Number(e.target.value) })
+              update({ terraformingRating: e.target.value === '' ? 0 : Number(e.target.value) })
             }
             fullWidth
             size="small"
