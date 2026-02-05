@@ -36,5 +36,10 @@ export const CORPORATIONS: Corporation[] = (
     { key: 'AC', name: 'Arcadian Communities', color: '#1abc9c', expansion: 'venus' },
     { key: 'PU', name: 'Pharmacy Union', color: '#9b59b6', expansion: 'venus' },
     { key: 'AD', name: 'AstroDrill', color: '#34495e', expansion: 'venus' },
+    { key: 'AR', name: 'Ariador', color: '#1e90ff', expansion: 'colonies' },
+    { key: 'AK', name: 'Arklight', color: '#ffd700', expansion: 'colonies' },
+    { key: 'PM', name: 'Polyphemos', color: '#ff4500', expansion: 'colonies' },
+    { key: 'PD', name: 'Poseidon', color: '#006994', expansion: 'colonies' },
+    { key: 'SC', name: 'Storm Craft Incorporated', color: '#708090', expansion: 'colonies' },
   ] as Corporation[]
 ).sort((a, b) => a.name.localeCompare(b.name));
