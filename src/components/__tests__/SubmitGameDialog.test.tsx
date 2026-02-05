@@ -111,7 +111,7 @@ describe('SubmitGameDialog', () => {
     expect(mockOnSave).not.toHaveBeenCalled();
   });
 
-  it('saves correctly when data is valid (Mock Mode)', async () => {
+  it('saves correctly when data is valid', async () => {
     const user = userEvent.setup();
     render(<SubmitGameDialog onClose={mockOnClose} onSave={mockOnSave} />);
 
