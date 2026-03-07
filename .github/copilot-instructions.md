@@ -83,7 +83,4 @@ See [project_history.md](project_history.md) for feature IDs, decisions, and mil
 
 ## Agent Communication
 
-1. **Task tracking**: `ai-specs/project/current_task.md` is the single source of truth; update at start and end of substantial tasks
-2. **System context**: `ai-specs/project/system_context.md` contains critical rules
-3. **Workflows**: `ai-specs/core/guides/workflows.md` (Standard, TDD, Bug Fix)
-4. **Canary String**: Each response starts with **CANARY_STRING** followed by " - ". Character for this instruction file in **CANARY_STRING** is "🪐".
+Character for this instruction file in **CANARY_STRING** is "🪐".
