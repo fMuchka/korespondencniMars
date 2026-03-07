@@ -1,0 +1,54 @@
+/* Container Component Styles */
+.arkContainer {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  display: block;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 600px) {
+  .arkContainer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.arkContainer--disableGutters {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.arkContainer--fixed {
+  max-width: 1280px;
+}
+
+.arkContainer--maxWidth-xs {
+  max-width: 444px;
+}
+
+@media (min-width: 600px) {
+  .arkContainer--maxWidth-sm {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 900px) {
+  .arkContainer--maxWidth-md {
+    max-width: 900px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .arkContainer--maxWidth-lg {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .arkContainer--maxWidth-xl {
+    max-width: 1536px;
+  }
+}

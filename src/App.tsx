@@ -1,22 +1,14 @@
 import React, { useState } from 'react';
+import './App.css';
 import Login from './pages/Login';
 import Scores from './pages/Scores';
 import SubmitGameDialog from './components/SubmitGameDialog';
 import ChangePassword from './components/ChangePassword';
 import { signOut } from 'firebase/auth';
 import { auth } from './firebase';
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Box,
-  Button,
-  CssBaseline,
-  ThemeProvider,
-} from '@mui/material';
+import { AppBar, Toolbar, Typography, Box, Button } from './components/core/';
 import { getThemeMode, ThemeMode, setThemeMode } from './utils/themeSettings';
 import ThemeToggle from './components/ThemeToggle';
-import { getTheme } from './theme';
 
 const App: React.FC = () => {
   const [user, setUser] = useState<string | null>(null);
@@ -32,20 +24,19 @@ const App: React.FC = () => {
   };
 
   return (
-    <ThemeProvider theme={getTheme(themeModeLocal)}>
-      <CssBaseline />
+    <div className="app-root" data-theme={themeModeLocal}>
       {user === null ? (
         <Login onLogin={(name) => setUser(name)} />
       ) : (
         <div className="app-root">
-          <AppBar position="static" color="primary" sx={{ mb: 2 }}>
+          <AppBar position="static" color="primary" sx={{ marginBottom: '16px' }}>
             <Toolbar>
               <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
                 Korespondenční Mars
               </Typography>
 
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Typography variant="body2" sx={{ opacity: 0.9, mr: 1 }}>
+                <Typography variant="body2" sx={{ opacity: 0.9, marginRight: '8px' }}>
                   You: {user}
                 </Typography>
                 <Button variant="contained" color="secondary" onClick={() => setDialogOpen(true)}>
@@ -85,7 +76,7 @@ const App: React.FC = () => {
           {changeOpen && <ChangePassword onClose={() => setChangeOpen(false)} />}
         </div>
       )}
-    </ThemeProvider>
+    </div>
   );
 };
 

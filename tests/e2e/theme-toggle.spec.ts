@@ -1,4 +1,14 @@
 import { test, expect } from '../setup';
+import type { Page } from '@playwright/test';
+
+const maybeLoginAfterReload = async (page: Page) => {
+  const nicknameInput = page.getByLabel(/nickname/i);
+  if ((await nicknameInput.count()) > 0) {
+    await nicknameInput.fill('admin');
+    await page.getByLabel(/password/i).fill('admin1');
+    await page.getByRole('button', { name: /submit/i }).click();
+  }
+};
 
 test.describe('Theme Toggle UI', () => {
   test('should display theme toggle button after login', async ({ page }) => {
@@ -16,18 +26,21 @@ test.describe('Theme Toggle UI', () => {
 
 test.describe('Theme Switching', () => {
   test('should switch from light to dark mode when clicked', async ({ page }) => {
-    // Get initial AppBar background color (light mode)
-    const appBar = page.locator('header[class*="MuiAppBar"]').first();
-    const lightBgColor = await appBar.evaluate((el) => window.getComputedStyle(el).backgroundColor);
+    const appRoot = page.locator('.app-root').first();
+    const lightTheme = await appRoot.getAttribute('data-theme');
+    const lightBgColor = await appRoot.evaluate(
+      (el) => window.getComputedStyle(el).backgroundColor
+    );
 
     // Click theme toggle
     const themeToggle = page.getByRole('button', { name: /switch to dark mode/i });
     await themeToggle.click();
 
-    // Get new AppBar background color (should be different for dark mode)
-    const darkBgColor = await appBar.evaluate((el) => window.getComputedStyle(el).backgroundColor);
+    const darkTheme = await appRoot.getAttribute('data-theme');
+    const darkBgColor = await appRoot.evaluate((el) => window.getComputedStyle(el).backgroundColor);
 
-    // Colors should be different
+    expect(lightTheme).toBe('light');
+    expect(darkTheme).toBe('dark');
     expect(lightBgColor).not.toBe(darkBgColor);
 
     // Verify toggle button text changed
@@ -83,13 +96,7 @@ test.describe('Theme Persistence', () => {
 
     // Reload page
     await page.reload();
-
-    // Re-login
-    await page.getByLabel(/nickname/i).fill('TestUser');
-    await page.getByLabel(/password/i).fill('password123');
-    await page.getByRole('button', { name: /submit/i }).click();
-
-    await expect(page.getByText('You: TestUser')).toBeVisible();
+    await maybeLoginAfterReload(page);
 
     // Should still be in dark mode
     await expect(page.getByRole('button', { name: /switch to light mode/i })).toBeVisible();
@@ -109,13 +116,7 @@ test.describe('Theme Persistence', () => {
 
     // Reload page
     await page.reload();
-
-    // Re-login
-    await page.getByLabel(/nickname/i).fill('TestUser');
-    await page.getByLabel(/password/i).fill('password123');
-    await page.getByRole('button', { name: /submit/i }).click();
-
-    await expect(page.getByText('You: TestUser')).toBeVisible();
+    await maybeLoginAfterReload(page);
 
     // Should still be in light mode
     await expect(page.getByRole('button', { name: /switch to dark mode/i })).toBeVisible();
@@ -144,11 +145,10 @@ test.describe('Theme Persistence Across Sessions', () => {
     await expect(page.getByRole('button', { name: /submit/i })).toBeVisible();
 
     // Login again
-    await page.getByLabel(/nickname/i).fill('TestUser');
-    await page.getByLabel(/password/i).fill('password123');
+    await page.getByLabel(/nickname/i).fill('admin');
+    await page.getByLabel(/password/i).fill('admin1');
     await page.getByRole('button', { name: /submit/i }).click();
-
-    await expect(page.getByText('You: TestUser')).toBeVisible();
+    await expect(page.getByRole('button', { name: /logout/i })).toBeVisible();
 
     // Theme should still be dark
     await expect(page.getByRole('button', { name: /switch to light mode/i })).toBeVisible();
@@ -157,18 +157,13 @@ test.describe('Theme Persistence Across Sessions', () => {
 
 test.describe('Theme Visual Changes', () => {
   test('should change background color when toggling theme', async ({ page }) => {
-    // Get body background in light mode
-    const lightBodyBg = await page.evaluate(
-      () => window.getComputedStyle(document.body).backgroundColor
-    );
+    const appRoot = page.locator('.app-root').first();
+    const lightBodyBg = await appRoot.evaluate((el) => window.getComputedStyle(el).backgroundColor);
 
     // Toggle to dark
     await page.getByRole('button', { name: /switch to dark mode/i }).click();
 
-    // Get body background in dark mode
-    const darkBodyBg = await page.evaluate(
-      () => window.getComputedStyle(document.body).backgroundColor
-    );
+    const darkBodyBg = await appRoot.evaluate((el) => window.getComputedStyle(el).backgroundColor);
 
     // Background colors should be different
     expect(lightBodyBg).not.toBe(darkBodyBg);

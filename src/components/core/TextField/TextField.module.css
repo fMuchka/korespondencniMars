@@ -1,0 +1,125 @@
+.textField {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.textField--fullWidth {
+  width: 100%;
+}
+
+.textField__label {
+  display: block;
+  transform-origin: top left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4375em;
+  margin-bottom: 0.5rem;
+  color: var(--color-on-surface);
+}
+
+.textField__required {
+  color: var(--color-error);
+  margin-left: 0.25rem;
+}
+
+.textField__inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--color-background);
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.textField__inputWrapper:hover {
+  border-color: var(--color-on-surface);
+}
+
+.textField__inputWrapper:focus-within {
+  border-color: var(--color-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.textField--error .textField__inputWrapper {
+  border-color: var(--color-error);
+}
+
+.textField--error .textField__inputWrapper:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+.textField--disabled .textField__inputWrapper {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  cursor: not-allowed;
+}
+
+.textField__input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: currentColor;
+  border: 0;
+  box-sizing: content-box;
+  background: none;
+  margin: 0;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  outline: none;
+}
+
+.textField--small .textField__input {
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+.textField--medium .textField__input {
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.textField__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.textField__adornment {
+  display: flex;
+  align-items: center;
+  color: var(--color-outline);
+}
+
+.textField__adornment--start {
+  margin-left: 12px;
+}
+
+.textField__adornment--end {
+  margin-right: 12px;
+}
+
+.textField__helperText {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.66;
+  color: var(--color-outline);
+}
+
+.textField__helperText--error {
+  color: var(--color-error);
+}

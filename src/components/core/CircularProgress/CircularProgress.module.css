@@ -1,0 +1,80 @@
+.circularProgress {
+  display: inline-block;
+}
+
+.circularProgress__svg {
+  display: block;
+}
+
+.circularProgress__circle {
+  stroke: currentColor;
+  stroke-dasharray: 80px, 200px;
+  stroke-dashoffset: 0;
+}
+
+.circularProgress--indeterminate {
+  animation: circular-progress-rotate 1.4s linear infinite;
+}
+
+.circularProgress--indeterminate .circularProgress__circle {
+  animation: circular-progress-stroke 1.4s ease-in-out infinite;
+  stroke-linecap: round;
+}
+
+.circularProgress--determinate .circularProgress__circle {
+  transition: stroke-dashoffset 0.3s;
+  stroke-linecap: round;
+}
+
+@keyframes circular-progress-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes circular-progress-stroke {
+  0% {
+    stroke-dasharray: 1px, 200px;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 100px, 200px;
+    stroke-dashoffset: -15px;
+  }
+  100% {
+    stroke-dasharray: 100px, 200px;
+    stroke-dashoffset: -125px;
+  }
+}
+
+/* Colors */
+.circularProgress--primary {
+  color: var(--color-primary);
+}
+
+.circularProgress--secondary {
+  color: var(--color-secondary);
+}
+
+.circularProgress--error {
+  color: var(--color-error);
+}
+
+.circularProgress--info {
+  color: var(--color-info, #0288d1);
+}
+
+.circularProgress--success {
+  color: var(--color-success, #2e7d32);
+}
+
+.circularProgress--warning {
+  color: var(--color-warning, #ed6c02);
+}
+
+.circularProgress--inherit {
+  color: inherit;
+}

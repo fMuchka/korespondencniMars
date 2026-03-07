@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CORPORATIONS } from '../data/corporations';
+import { CORPORATIONS, Corporation } from '../data/corporations';
 import {
   Autocomplete,
   Avatar,
@@ -11,8 +11,8 @@ import {
   Chip,
   InputAdornment,
   AutocompleteRenderInputParams,
-} from '@mui/material';
-import { Delete } from '@mui/icons-material';
+} from './core';
+import { Trash2 } from 'lucide-react';
 import { getPlayerNames } from '../utils/playerNames';
 import { getExpansionColor } from './helpers/expansions';
 
@@ -72,9 +72,9 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
     const q = corpQuery.trim().toLowerCase();
     if (!q) return CORPORATIONS;
     // boost matches: name/key exact contains first, then expansion matches, then rest
-    const matches: typeof CORPORATIONS = [];
-    const expansionMatches: typeof CORPORATIONS = [];
-    const others: typeof CORPORATIONS = [];
+    const matches: Corporation[] = [];
+    const expansionMatches: Corporation[] = [];
+    const others: Corporation[] = [];
     for (const c of CORPORATIONS) {
       const name = c.name.toLowerCase();
       const key = c.key.toLowerCase();
@@ -96,33 +96,30 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
 
   return (
     <Box
-      sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1, overflowX: 'hidden' }}
+      sx={{ p: 2, border: '1px solid rgba(0,0,0,0.06)', borderRadius: 1 }}
       data-testid={`player-form-${player.id}`}
     >
-      <Grid
-        container
-        spacing={1}
-        alignItems="center"
-        sx={{ maxWidth: '100%', overflowX: 'hidden' }}
-      >
+      <Grid container spacing={1} alignItems="center" sx={{ width: '100%' }}>
         <Grid item xs={10}>
           <Typography variant="subtitle1">{player.name || 'New player'}</Typography>
         </Grid>
         <Grid item xs={2} sx={{ textAlign: 'right' }}>
           {showRemove && (
             <IconButton size="small" color="error" onClick={onRemove} aria-label="delete">
-              <Delete />
+              <Trash2 size={18} />
             </IconButton>
           )}
         </Grid>
 
         <Grid item xs={12} sm={6} md={6}>
-          <Autocomplete
+          <Autocomplete<string>
             options={knownPlayers}
             fullWidth
             value={player.name}
             size="small"
-            onChange={(_e, value) => update({ name: value ?? '' })}
+            onChange={(_e: React.SyntheticEvent, value: string | string[] | null) =>
+              update({ name: typeof value === 'string' ? value : (value?.[0] ?? '') })
+            }
             renderInput={(params: AutocompleteRenderInputParams): React.ReactNode => (
               <TextField
                 {...params}
@@ -139,11 +136,14 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
         </Grid>
 
         <Grid item xs={12} sm={6} md={6}>
-          <Autocomplete
+          <Autocomplete<Corporation>
             options={filtered}
-            getOptionLabel={(opt) => opt.name}
+            fullWidth
+            value={selectedCorp || null}
+            getOptionLabel={(opt: Corporation) => opt.name}
+            getOptionValue={(opt: Corporation) => opt.key}
             inputValue={corpQuery}
-            getOptionDisabled={(opt) =>
+            getOptionDisabled={(opt: Corporation) =>
               Boolean(
                 unavailableCorporations &&
                   opt &&
@@ -151,11 +151,20 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
                   opt.name !== player.corporation
               )
             }
-            onInputChange={(_e, value) => {
+            onChange={(
+              _e: React.SyntheticEvent,
+              value: Corporation | Corporation[] | string | null
+            ) => {
+              if (value && typeof value !== 'string' && !Array.isArray(value)) {
+                setCorpQuery(value.name);
+                update({ corporation: value.name });
+              }
+            }}
+            onInputChange={(_e: React.SyntheticEvent, value: string) => {
               setCorpQuery(value);
               update({ corporation: value });
             }}
-            renderOption={(props, option) => {
+            renderOption={(props: React.HTMLAttributes<HTMLElement>, option: Corporation) => {
               const isDisabled = Boolean(
                 unavailableCorporations &&
                   option &&
@@ -165,11 +174,11 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
               const chipBg = getExpansionColor(option);
               return (
                 <Box
-                  component="li"
-                  {...props}
+                  component="div"
+                  className={props.className}
                   sx={{ display: 'flex', gap: 1, alignItems: 'center' }}
                 >
-                  <Avatar sx={{ bgcolor: option.color, width: 28, height: 28 }}>
+                  <Avatar sx={{ backgroundColor: option.color, width: 28, height: 28 }}>
                     {option.key.slice(0, 2).toUpperCase()}
                   </Avatar>
                   <span>{option.name}</span>
@@ -178,13 +187,12 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
                       label={option.expansion}
                       size="small"
                       sx={{
-                        ml: 'auto',
+                        marginLeft: 'auto',
                         textTransform: 'capitalize',
-                        bgcolor: chipBg,
+                        backgroundColor: chipBg,
                         color: '#fff',
                         opacity: isDisabled ? 0.45 : 1,
                       }}
-                      clickable={false}
                     />
                   )}
                 </Box>
@@ -196,6 +204,11 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
                 label="Corporation"
                 placeholder="Search corporation"
                 size="small"
+                value={corpQuery}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  setCorpQuery(e.target.value);
+                  update({ corporation: e.target.value });
+                }}
                 error={Boolean(errors?.corporation)}
                 helperText={errors?.corporation}
                 InputProps={{
@@ -203,7 +216,12 @@ const PlayerForm: React.FC<PlayerFormProps> = ({
                   startAdornment: selectedCorp ? (
                     <InputAdornment position="start">
                       <Avatar
-                        sx={{ bgcolor: selectedCorp.color, width: 20, height: 20, fontSize: 11 }}
+                        sx={{
+                          backgroundColor: selectedCorp.color,
+                          width: 20,
+                          height: 20,
+                          fontSize: 11,
+                        }}
                       >
                         {selectedCorp.key.slice(0, 2).toUpperCase()}
                       </Avatar>

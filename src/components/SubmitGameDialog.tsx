@@ -7,13 +7,13 @@ import {
   Dialog,
   DialogTitle,
   Typography,
-  IconButton,
   DialogContent,
   Stack,
   DialogActions,
   Button,
-} from '@mui/material';
-import { Close, Add } from '@mui/icons-material';
+  Box,
+} from './core';
+import { Plus } from 'lucide-react';
 
 const emptyPlayer = (id: string): PlayerData => ({
   id,
@@ -212,83 +212,93 @@ const SubmitGameDialog: React.FC<SubmitGameDialogProps> = ({ onClose, onSave }) 
   };
 
   return (
-    <Dialog
-      open
-      onClose={onClose}
-      fullWidth
-      maxWidth="sm"
-      PaperProps={{
-        sx: {
-          width: '100%',
-          maxWidth: '100%',
-          margin: '16px',
-          overflowX: 'hidden',
-          maxHeight: '90vh',
-        },
-      }}
-    >
-      <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography variant="h6">Submit Game</Typography>
-        <IconButton onClick={onClose} size="small">
-          <Close />
-        </IconButton>
-      </DialogTitle>
+    <>
+      <Dialog open onClose={onClose} fullWidth maxWidth="lg">
+        <DialogTitle>
+          <Typography variant="h6">Submit Game</Typography>
+        </DialogTitle>
 
-      <DialogContent dividers sx={{ overflowX: 'hidden' }}>
-        <Stack spacing={2} sx={{ overflowX: 'hidden' }}>
-          {players.map((p: PlayerData) => (
-            <PlayerForm
-              key={p.id}
-              player={p}
-              onChange={(next: PlayerData) => updatePlayer(p.id, next)}
-              onRemove={() => removePlayer(p.id)}
-              showRemove={players.length > 1}
-              errors={fieldErrors[p.id]}
-              unavailableCorporations={getUnavailableCorporations(p.id)}
-            />
-          ))}
-        </Stack>
-      </DialogContent>
-
-      {error && (
-        <DialogContent>
-          <Typography color="error">{error}</Typography>
+        <DialogContent dividers>
+          <Stack spacing={2}>
+            {players.map((p: PlayerData) => (
+              <PlayerForm
+                key={p.id}
+                player={p}
+                onChange={(next: PlayerData) => updatePlayer(p.id, next)}
+                onRemove={() => removePlayer(p.id)}
+                showRemove={players.length > 1}
+                errors={fieldErrors[p.id]}
+                unavailableCorporations={getUnavailableCorporations(p.id)}
+              />
+            ))}
+          </Stack>
         </DialogContent>
-      )}
 
-      <DialogActions sx={{ justifyContent: 'space-between', px: 3, pb: 2 }}>
-        <Stack direction="row" spacing={1}>
-          <Button startIcon={<Add />} onClick={() => setCsvImportOpen(true)} color="primary">
-            Import from CSV
-          </Button>
-          <Button startIcon={<Add />} onClick={addPlayer} color="primary">
-            Add player
-          </Button>
-        </Stack>
+        {error && (
+          <DialogContent>
+            <Typography color="error">{error}</Typography>
+          </DialogContent>
+        )}
 
-        <div style={{ display: 'flex', gap: 8 }}>
-          <Button onClick={onClose}>Cancel</Button>
-          <Button
-            onClick={submit}
-            variant="contained"
-            color="primary"
-            disabled={
-              saving ||
-              Boolean(error) ||
-              Object.values(fieldErrors).some((e) => Object.keys(e).length > 0)
-            }
+        <DialogActions>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              width: '100%',
+              padding: '8px 24px 16px',
+            }}
           >
-            {saving ? 'Saving...' : 'Save'}
-          </Button>
-        </div>
-      </DialogActions>
+            <Stack direction="row" spacing={1}>
+              <Button
+                startIcon={<Plus size={16} />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCsvImportOpen(true);
+                }}
+                color="primary"
+              >
+                Import from CSV
+              </Button>
+              <Button
+                startIcon={<Plus size={16} />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  addPlayer();
+                }}
+                color="primary"
+              >
+                Add player
+              </Button>
+            </Stack>
 
-      <CSVImportDialog
-        open={csvImportOpen}
-        onClose={() => setCsvImportOpen(false)}
-        onImport={handleImportCSV}
-      />
-    </Dialog>
+            <Box sx={{ display: 'flex', gap: 8 }}>
+              <Button onClick={onClose}>Cancel</Button>
+              <Button
+                onClick={submit}
+                variant="contained"
+                color="primary"
+                disabled={
+                  saving ||
+                  Boolean(error) ||
+                  Object.values(fieldErrors).some((e) => Object.keys(e).length > 0)
+                }
+              >
+                {saving ? 'Saving...' : 'Save'}
+              </Button>
+            </Box>
+          </Box>
+        </DialogActions>
+      </Dialog>
+
+      {csvImportOpen && (
+        <CSVImportDialog
+          open={csvImportOpen}
+          onClose={() => setCsvImportOpen(false)}
+          onImport={handleImportCSV}
+        />
+      )}
+    </>
   );
 };
 

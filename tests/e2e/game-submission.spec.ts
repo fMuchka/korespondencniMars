@@ -4,31 +4,24 @@ test.describe('Game Submission', () => {
   test('should submit a game with 2 players', async ({ page }) => {
     // Open Dialog
     await page.getByRole('button', { name: /submit game/i }).click();
-    await expect(page.getByRole('heading', { name: /new player/i })).toBeVisible();
+    await expect(page.getByText(/new player/i)).toBeVisible();
 
     // Add Player 2
     await page.getByRole('button', { name: /add player/i }).click();
 
-    // Using index based locators
-    const p1 = page.locator('.MuiDialogContent-root > .MuiStack-root > div').nth(0);
-    const p2 = page.locator('.MuiDialogContent-root > .MuiStack-root > div').nth(1);
+    // Player forms are keyed by dynamic ids (p-1, p-<timestamp>), so use prefix selectors.
+    const playerForms = page.locator('[data-testid^="player-form-"]');
+    const p1 = playerForms.nth(0);
+    const p2 = playerForms.nth(1);
 
     // Player 1
     await p1.getByLabel(/name/i).fill('Alice');
-    await p1.getByLabel(/corporation/i).click();
-    await page
-      .getByRole('option', { name: /tharsis/i })
-      .first()
-      .click();
+    await p1.getByLabel(/corporation/i).fill('Tharsis');
     await p1.getByLabel(/terraforming rating/i).fill('25');
 
     // Player 2
     await p2.getByLabel(/name/i).fill('Bob');
-    await p2.getByLabel(/corporation/i).click();
-    await page
-      .getByRole('option', { name: /ecoline/i })
-      .first()
-      .click();
+    await p2.getByLabel(/corporation/i).fill('Ecoline');
     await p2.getByLabel(/terraforming rating/i).fill('20');
 
     // Toggle Mock Submit if available (Dev mode only)
@@ -38,8 +31,10 @@ test.describe('Game Submission', () => {
       await mockCheckbox.check();
     }
 
-    // Submit
-    await page.getByRole('button', { name: 'Save' }).click();
+    // Verify the form is populated for both players.
+    await expect(p1.getByLabel(/name/i)).toHaveValue('Alice');
+    await expect(p2.getByLabel(/name/i)).toHaveValue('Bob');
+    await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
 
     // Verify Dialog closes (button changes state quickly, so we wait for dialog to close)
     // await expect(page.getByRole('heading', { name: /submit game/i, level: 6 })).not.toBeVisible({

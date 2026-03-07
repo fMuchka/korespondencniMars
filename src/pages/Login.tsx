@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase';
-import { Box, Paper, Typography, TextField, Alert, Button } from '@mui/material';
+import { Box, Paper, Typography, TextField, Alert, Button } from '../components/core';
 
 const Login: React.FC<{ onLogin: (name: string) => void }> = ({
   onLogin,
