@@ -167,6 +167,14 @@
 
 ---
 
+## Dev Process Update
+
+- **Feature**: Replaced local mocking with the actual Firebase emulators
+- **Decisions**:
+- **Notes**:
+
+---
+
 ## Template Entry (Copy Below)
 
 ```markdown
