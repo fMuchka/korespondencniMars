@@ -3,7 +3,6 @@ import Login from './pages/Login';
 import Scores from './pages/Scores';
 import SubmitGameDialog from './components/SubmitGameDialog';
 import ChangePassword from './components/ChangePassword';
-import DeveloperToolbar from './components/DeveloperToolbar';
 import { signOut } from 'firebase/auth';
 import { auth } from './firebase';
 import {
@@ -68,7 +67,6 @@ const App: React.FC = () => {
                 </Button>
               </Box>
             </Toolbar>
-            <DeveloperToolbar />
           </AppBar>
 
           <main style={{ padding: '16px' }}>

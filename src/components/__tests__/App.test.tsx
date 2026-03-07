@@ -31,10 +31,6 @@ vi.mock('../../components/ChangePassword', () => ({
   default: () => <div>Change Password</div>,
 }));
 
-vi.mock('../../components/DeveloperToolbar', () => ({
-  default: () => <div>Dev Toolbar</div>,
-}));
-
 vi.mock('../../components/ThemeToggle', () => ({
   default: ({
     mode,
