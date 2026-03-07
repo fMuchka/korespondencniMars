@@ -1,0 +1,138 @@
+.dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1300;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.dialog__positioner {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog__content {
+  position: relative;
+  background-color: var(--color-background);
+  border-radius: 4px;
+  box-shadow:
+    0 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0 24px 38px 3px rgba(0, 0, 0, 0.14),
+    0 9px 46px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 64px);
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dialog__content--xs {
+  max-width: 444px;
+}
+
+.dialog__content--sm {
+  max-width: 600px;
+}
+
+.dialog__content--md {
+  max-width: 900px;
+}
+
+.dialog__content--lg {
+  max-width: 1200px;
+}
+
+.dialog__content--xl {
+  max-width: 1536px;
+}
+
+.dialog__content--fullWidth {
+  width: 100%;
+}
+
+.dialog__close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--color-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.dialog__close:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--color-on-surface);
+}
+
+[data-theme='dark'] .dialog__close:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dialog__title {
+  margin: 0;
+  padding: 16px 24px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-on-surface);
+}
+
+.dialog__body {
+  flex: 1 1 auto;
+  padding: 20px 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--color-on-surface);
+  width: 100%;
+  min-width: 0;
+}
+
+.dialog__body--dividers {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+[data-theme='dark'] .dialog__body--dividers {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px;
+  gap: 8px;
+}

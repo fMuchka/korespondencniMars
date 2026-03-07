@@ -1,0 +1,140 @@
+.autocomplete {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.autocomplete--fullWidth {
+  width: 100%;
+}
+
+.autocomplete__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4375em;
+  margin-bottom: 0.5rem;
+  color: var(--color-on-surface);
+}
+
+.autocomplete__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-background);
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.autocomplete__control:hover {
+  border-color: var(--color-on-surface);
+}
+
+.autocomplete__control:focus-within {
+  border-color: var(--color-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.autocomplete--error .autocomplete__control {
+  border-color: var(--color-error);
+}
+
+.autocomplete--error .autocomplete__control:focus-within {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+.autocomplete--disabled .autocomplete__control {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  cursor: not-allowed;
+}
+
+.autocomplete__input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-on-surface);
+}
+
+.autocomplete__input::placeholder {
+  color: var(--color-outline);
+  opacity: 0.6;
+}
+
+.autocomplete__trigger,
+.autocomplete__clear {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: var(--color-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.autocomplete__trigger:hover,
+.autocomplete__clear:hover {
+  color: var(--color-on-surface);
+}
+
+.autocomplete__content {
+  z-index: 1300;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 100%),
+    var(--color-background);
+  width: var(--reference-width);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    0 10px 24px rgba(0, 0, 0, 0.42),
+    0 20px 44px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px) saturate(1.1);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.autocomplete :global([data-scope='combobox'][data-part='control']) {
+  position: relative;
+}
+
+.autocomplete :global([data-scope='combobox'][data-part='control'] [id$='-helper-text']) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+}
+
+.autocomplete__item {
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  justify-content: space-between;
+}
+
+.autocomplete__item:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.autocomplete__helper-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.66;
+  color: var(--color-outline);
+}
+
+.autocomplete__helper-text--error {
+  color: var(--color-error);
+}

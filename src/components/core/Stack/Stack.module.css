@@ -1,0 +1,8 @@
+/* Stack Component Styles */
+.arkStack {
+  box-sizing: border-box;
+}
+
+.arkStack > * {
+  flex-shrink: 0;
+}

@@ -15,7 +15,7 @@ import {
   Alert,
   DialogActions,
   Button,
-} from '@mui/material';
+} from './core';
 
 const ChangePassword: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [currentPassword, setCurrentPassword] = useState('');

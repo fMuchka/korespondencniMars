@@ -1,0 +1,14 @@
+.inputAdornment {
+  display: flex;
+  align-items: center;
+  color: var(--color-outline);
+  white-space: nowrap;
+}
+
+.inputAdornment--start {
+  margin-right: 8px;
+}
+
+.inputAdornment--end {
+  margin-left: 8px;
+}

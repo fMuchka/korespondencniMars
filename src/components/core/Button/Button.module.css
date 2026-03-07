@@ -1,0 +1,297 @@
+/* Button Component Styles */
+.arkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02857em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.arkButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.arkButton--small {
+  padding: 4px 10px;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+
+.arkButton--medium {
+  padding: 6px 16px;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.arkButton--large {
+  padding: 8px 22px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+/* Full Width */
+.arkButton--fullWidth {
+  width: 100%;
+}
+
+/* Disabled */
+.arkButton--disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Variants - Contained */
+.arkButton--contained {
+  box-shadow:
+    0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+}
+
+.arkButton--contained:hover {
+  box-shadow:
+    0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+}
+
+.arkButton--contained.arkButton--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow:
+    0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+}
+.arkButton--contained.arkButton--primary:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 90%, black);
+  box-shadow:
+    0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 10px 0px rgba(0, 0, 0, 0.12),
+    var(--glow-primary);
+}
+
+.arkButton--contained.arkButton--secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  box-shadow:
+    0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+}
+.arkButton--contained.arkButton--secondary:hover {
+  background-color: color-mix(in srgb, var(--color-secondary) 90%, black);
+  box-shadow:
+    0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 10px 0px rgba(0, 0, 0, 0.12),
+    var(--glow-secondary);
+}
+
+.arkButton--contained.arkButton--error {
+  background-color: #d32f2f;
+  color: #fff;
+}
+.arkButton--contained.arkButton--error:hover {
+  background-color: #c62828;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--error {
+  background-color: #c6473eff;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--error:hover {
+  background-color: #ad2c2c;
+}
+
+.arkButton--contained.arkButton--success {
+  background-color: #2e7d32;
+  color: #fff;
+}
+.arkButton--contained.arkButton--success:hover {
+  background-color: #276e27;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--success {
+  background-color: #48764eff;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--success:hover {
+  background-color: #3a5f3e;
+}
+
+.arkButton--contained.arkButton--info {
+  background-color: #0288d1;
+  color: #fff;
+}
+.arkButton--contained.arkButton--info:hover {
+  background-color: #0277bd;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--info {
+  background-color: #0277bdff;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--info:hover {
+  background-color: #01579b;
+}
+
+.arkButton--contained.arkButton--warning {
+  background-color: #ed6c02;
+  color: #fff;
+}
+.arkButton--contained.arkButton--warning:hover {
+  background-color: #e65100;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--warning {
+  background-color: #f57c00ff;
+}
+[data-theme='dark'] .arkButton--contained.arkButton--warning:hover {
+  background-color: #e65100;
+}
+
+.arkButton--contained.arkButton--inherit {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Variants - Outlined */
+.arkButton--outlined {
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+}
+
+.arkButton--outlined:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark'] .arkButton--outlined {
+  border-color: rgba(255, 255, 255, 0.23);
+}
+
+[data-theme='dark'] .arkButton--outlined:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.arkButton--outlined.arkButton--primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transition:
+    all 0.2s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+.arkButton--outlined.arkButton--primary:hover {
+  background-color: rgba(0, 102, 132, 0.04);
+  box-shadow: var(--glow-primary);
+}
+
+.arkButton--outlined.arkButton--secondary {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+.arkButton--outlined.arkButton--secondary:hover {
+  background-color: rgba(156, 39, 176, 0.04);
+}
+
+.arkButton--outlined.arkButton--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+.arkButton--outlined.arkButton--error:hover {
+  background-color: rgba(211, 47, 47, 0.04);
+}
+
+.arkButton--outlined.arkButton--success {
+  border-color: var(--color-success, #2e7d32);
+  color: var(--color-success, #2e7d32);
+}
+.arkButton--outlined.arkButton--success:hover {
+  background-color: rgba(46, 125, 50, 0.04);
+}
+
+.arkButton--outlined.arkButton--info {
+  border-color: var(--color-info, #0288d1);
+  color: var(--color-info, #0288d1);
+}
+.arkButton--outlined.arkButton--info:hover {
+  background-color: rgba(2, 136, 209, 0.04);
+}
+
+.arkButton--outlined.arkButton--warning {
+  border-color: var(--color-warning, #ed6c02);
+  color: var(--color-warning, #ed6c02);
+}
+.arkButton--outlined.arkButton--warning:hover {
+  background-color: rgba(237, 108, 2, 0.04);
+}
+
+/* Variants - Text */
+.arkButton--text {
+  background-color: transparent;
+  border: none;
+}
+
+.arkButton--text:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark'] .arkButton--text:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.arkButton--text.arkButton--primary {
+  color: var(--color-primary);
+}
+.arkButton--text.arkButton--primary:hover {
+  background-color: rgba(25, 118, 210, 0.04);
+}
+
+.arkButton--text.arkButton--secondary {
+  color: var(--color-secondary);
+}
+.arkButton--text.arkButton--secondary:hover {
+  background-color: rgba(156, 39, 176, 0.04);
+}
+
+.arkButton--text.arkButton--error {
+  color: var(--color-error);
+}
+.arkButton--text.arkButton--error:hover {
+  background-color: rgba(211, 47, 47, 0.04);
+}
+
+.arkButton--text.arkButton--success {
+  color: var(--color-success, #2e7d32);
+}
+.arkButton--text.arkButton--success:hover {
+  background-color: rgba(46, 125, 50, 0.04);
+}
+
+.arkButton--text.arkButton--info {
+  color: var(--color-info, #0288d1);
+}
+.arkButton--text.arkButton--info:hover {
+  background-color: rgba(2, 136, 209, 0.04);
+}
+
+.arkButton--text.arkButton--warning {
+  color: var(--color-warning, #ed6c02);
+}
+.arkButton--text.arkButton--warning:hover {
+  background-color: rgba(237, 108, 2, 0.04);
+}
+
+.arkButton__icon--start {
+  margin-right: -4px;
+}
+
+.arkButton__icon--end {
+  margin-left: -4px;
+}

@@ -1,0 +1,171 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  color: rgba(0, 0, 0, 0.87);
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  white-space: nowrap;
+  cursor: default;
+  outline: 0;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.43;
+}
+
+.chip--small {
+  height: 24px;
+  font-size: 0.75rem;
+}
+
+.chip--medium {
+  height: 32px;
+  font-size: 0.8125rem;
+}
+
+.chip__icon {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  margin-right: -4px;
+  color: inherit;
+}
+
+.chip--small .chip__icon {
+  margin-left: 6px;
+  margin-right: -3px;
+}
+
+.chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.chip--small .chip__label {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.chip__delete {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  cursor: pointer;
+  margin-right: 5px;
+  margin-left: -6px;
+  background: none;
+  border: none;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.chip__delete:hover {
+  opacity: 1;
+}
+
+.chip--small .chip__delete {
+  margin-right: 3px;
+  margin-left: -4px;
+}
+
+.chip--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Variants */
+.chip--outlined {
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+}
+
+[data-theme='dark'] .chip--outlined {
+  border-color: rgba(255, 255, 255, 0.23);
+}
+
+/* Colors - Filled */
+.chip--filled.chip--default {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+[data-theme='dark'] .chip--filled.chip--default {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.chip--filled.chip--primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.chip--filled.chip--secondary {
+  background-color: var(--color-secondary);
+  color: #fff;
+}
+
+.chip--filled.chip--error {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
+.chip--filled.chip--info {
+  background-color: var(--color-info, #0288d1);
+  color: #fff;
+}
+
+.chip--filled.chip--success {
+  background-color: var(--color-success, #2e7d32);
+  color: #fff;
+}
+
+.chip--filled.chip--warning {
+  background-color: var(--color-warning, #ed6c02);
+  color: #fff;
+}
+
+/* Colors - Outlined */
+.chip--outlined.chip--default {
+  border-color: rgba(0, 0, 0, 0.23);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.chip--outlined.chip--primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chip--outlined.chip--secondary {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.chip--outlined.chip--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.chip--outlined.chip--info {
+  border-color: var(--color-info, #0288d1);
+  color: var(--color-info, #0288d1);
+}
+
+.chip--outlined.chip--success {
+  border-color: var(--color-success, #2e7d32);
+  color: var(--color-success, #2e7d32);
+}
+
+.chip--outlined.chip--warning {
+  border-color: var(--color-warning, #ed6c02);
+  color: var(--color-warning, #ed6c02);
+}

@@ -23,7 +23,7 @@ import {
   TableRow,
   TableCell,
   TableBody,
-} from '@mui/material';
+} from '../components/core';
 import { db } from '../firebase';
 import { CORPORATIONS } from '../data/corporations';
 import { collection, query, orderBy, onSnapshot, getDocs, DocumentData } from 'firebase/firestore';

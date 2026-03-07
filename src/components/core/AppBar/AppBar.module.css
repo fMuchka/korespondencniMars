@@ -1,0 +1,84 @@
+.appBar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.appBar--fixed {
+  position: fixed;
+  z-index: 1100;
+  top: 0;
+  left: auto;
+  right: 0;
+}
+
+.appBar--absolute {
+  position: absolute;
+  z-index: 1100;
+  top: 0;
+  left: auto;
+  right: 0;
+}
+
+.appBar--sticky {
+  position: sticky;
+  z-index: 1100;
+  top: 0;
+  left: auto;
+  right: 0;
+}
+
+.appBar--static {
+  position: static;
+}
+
+.appBar--relative {
+  position: relative;
+}
+
+/* Colors */
+.appBar--default {
+  background-color: #f5f5f5;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+[data-theme='dark'] .appBar--default {
+  background-color: #424242;
+  color: #fff;
+}
+
+.appBar--primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.appBar--secondary {
+  background-color: var(--color-secondary);
+  color: #fff;
+}
+
+.appBar--transparent {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Elevation */
+.appBar--elevation-0 {
+  box-shadow: none;
+}
+
+.appBar--elevation-1 {
+  box-shadow:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+}
+
+.appBar--elevation-4 {
+  box-shadow:
+    0px 2px 4px -1px rgba(0, 0, 0, 0.2),
+    0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+}

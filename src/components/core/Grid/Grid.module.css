@@ -1,0 +1,377 @@
+.grid {
+  box-sizing: border-box;
+}
+
+.grid--container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.grid--item {
+  margin: 0;
+}
+
+/* Spacing */
+.grid--spacing-1 {
+  width: calc(100% + 8px);
+  margin: -4px;
+}
+
+.grid--spacing-1 > .grid--item {
+  padding: 4px;
+}
+
+.grid--spacing-2 {
+  width: calc(100% + 16px);
+  margin: -8px;
+}
+
+.grid--spacing-2 > .grid--item {
+  padding: 8px;
+}
+
+.grid--spacing-3 {
+  width: calc(100% + 24px);
+  margin: -12px;
+}
+
+.grid--spacing-3 > .grid--item {
+  padding: 12px;
+}
+
+.grid--spacing-4 {
+  width: calc(100% + 32px);
+  margin: -16px;
+}
+
+.grid--spacing-4 > .grid--item {
+  padding: 16px;
+}
+
+.grid--spacing-5 {
+  width: calc(100% + 40px);
+  margin: -20px;
+}
+
+.grid--spacing-5 > .grid--item {
+  padding: 20px;
+}
+
+/* Grid columns - XS (default, no media query) */
+.grid--xs-auto {
+  flex-grow: 0;
+  max-width: none;
+  flex-basis: auto;
+}
+
+.grid--xs {
+  flex-grow: 1;
+  flex-basis: 0;
+  max-width: 100%;
+}
+
+.grid--xs-1 {
+  flex-basis: 8.333333%;
+  max-width: 8.333333%;
+}
+.grid--xs-2 {
+  flex-basis: 16.666667%;
+  max-width: 16.666667%;
+}
+.grid--xs-3 {
+  flex-basis: 25%;
+  max-width: 25%;
+}
+.grid--xs-4 {
+  flex-basis: 33.333333%;
+  max-width: 33.333333%;
+}
+.grid--xs-5 {
+  flex-basis: 41.666667%;
+  max-width: 41.666667%;
+}
+.grid--xs-6 {
+  flex-basis: 50%;
+  max-width: 50%;
+}
+.grid--xs-7 {
+  flex-basis: 58.333333%;
+  max-width: 58.333333%;
+}
+.grid--xs-8 {
+  flex-basis: 66.666667%;
+  max-width: 66.666667%;
+}
+.grid--xs-9 {
+  flex-basis: 75%;
+  max-width: 75%;
+}
+.grid--xs-10 {
+  flex-basis: 83.333333%;
+  max-width: 83.333333%;
+}
+.grid--xs-11 {
+  flex-basis: 91.666667%;
+  max-width: 91.666667%;
+}
+.grid--xs-12 {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+/* Grid columns - SM */
+@media (min-width: 600px) {
+  .grid--sm-auto {
+    flex-grow: 0;
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .grid--sm {
+    flex-grow: 1;
+    flex-basis: 0;
+    max-width: 100%;
+  }
+
+  .grid--sm-1 {
+    flex-basis: 8.333333%;
+    max-width: 8.333333%;
+  }
+  .grid--sm-2 {
+    flex-basis: 16.666667%;
+    max-width: 16.666667%;
+  }
+  .grid--sm-3 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .grid--sm-4 {
+    flex-basis: 33.333333%;
+    max-width: 33.333333%;
+  }
+  .grid--sm-5 {
+    flex-basis: 41.666667%;
+    max-width: 41.666667%;
+  }
+  .grid--sm-6 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .grid--sm-7 {
+    flex-basis: 58.333333%;
+    max-width: 58.333333%;
+  }
+  .grid--sm-8 {
+    flex-basis: 66.666667%;
+    max-width: 66.666667%;
+  }
+  .grid--sm-9 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .grid--sm-10 {
+    flex-basis: 83.333333%;
+    max-width: 83.333333%;
+  }
+  .grid--sm-11 {
+    flex-basis: 91.666667%;
+    max-width: 91.666667%;
+  }
+  .grid--sm-12 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Grid columns - MD */
+@media (min-width: 900px) {
+  .grid--md-auto {
+    flex-grow: 0;
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .grid--md {
+    flex-grow: 1;
+    flex-basis: 0;
+    max-width: 100%;
+  }
+
+  .grid--md-1 {
+    flex-basis: 8.333333%;
+    max-width: 8.333333%;
+  }
+  .grid--md-2 {
+    flex-basis: 16.666667%;
+    max-width: 16.666667%;
+  }
+  .grid--md-3 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .grid--md-4 {
+    flex-basis: 33.333333%;
+    max-width: 33.333333%;
+  }
+  .grid--md-5 {
+    flex-basis: 41.666667%;
+    max-width: 41.666667%;
+  }
+  .grid--md-6 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .grid--md-7 {
+    flex-basis: 58.333333%;
+    max-width: 58.333333%;
+  }
+  .grid--md-8 {
+    flex-basis: 66.666667%;
+    max-width: 66.666667%;
+  }
+  .grid--md-9 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .grid--md-10 {
+    flex-basis: 83.333333%;
+    max-width: 83.333333%;
+  }
+  .grid--md-11 {
+    flex-basis: 91.666667%;
+    max-width: 91.666667%;
+  }
+  .grid--md-12 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Grid columns - LG */
+@media (min-width: 1200px) {
+  .grid--lg-auto {
+    flex-grow: 0;
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .grid--lg {
+    flex-grow: 1;
+    flex-basis: 0;
+    max-width: 100%;
+  }
+
+  .grid--lg-1 {
+    flex-basis: 8.333333%;
+    max-width: 8.333333%;
+  }
+  .grid--lg-2 {
+    flex-basis: 16.666667%;
+    max-width: 16.666667%;
+  }
+  .grid--lg-3 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .grid--lg-4 {
+    flex-basis: 33.333333%;
+    max-width: 33.333333%;
+  }
+  .grid--lg-5 {
+    flex-basis: 41.666667%;
+    max-width: 41.666667%;
+  }
+  .grid--lg-6 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .grid--lg-7 {
+    flex-basis: 58.333333%;
+    max-width: 58.333333%;
+  }
+  .grid--lg-8 {
+    flex-basis: 66.666667%;
+    max-width: 66.666667%;
+  }
+  .grid--lg-9 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .grid--lg-10 {
+    flex-basis: 83.333333%;
+    max-width: 83.333333%;
+  }
+  .grid--lg-11 {
+    flex-basis: 91.666667%;
+    max-width: 91.666667%;
+  }
+  .grid--lg-12 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Grid columns - XL */
+@media (min-width: 1536px) {
+  .grid--xl-auto {
+    flex-grow: 0;
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .grid--xl {
+    flex-grow: 1;
+    flex-basis: 0;
+    max-width: 100%;
+  }
+
+  .grid--xl-1 {
+    flex-basis: 8.333333%;
+    max-width: 8.333333%;
+  }
+  .grid--xl-2 {
+    flex-basis: 16.666667%;
+    max-width: 16.666667%;
+  }
+  .grid--xl-3 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+  .grid--xl-4 {
+    flex-basis: 33.333333%;
+    max-width: 33.333333%;
+  }
+  .grid--xl-5 {
+    flex-basis: 41.666667%;
+    max-width: 41.666667%;
+  }
+  .grid--xl-6 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+  .grid--xl-7 {
+    flex-basis: 58.333333%;
+    max-width: 58.333333%;
+  }
+  .grid--xl-8 {
+    flex-basis: 66.666667%;
+    max-width: 66.666667%;
+  }
+  .grid--xl-9 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+  .grid--xl-10 {
+    flex-basis: 83.333333%;
+    max-width: 83.333333%;
+  }
+  .grid--xl-11 {
+    flex-basis: 91.666667%;
+    max-width: 91.666667%;
+  }
+  .grid--xl-12 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}

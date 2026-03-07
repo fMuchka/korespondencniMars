@@ -1,0 +1,53 @@
+.avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  line-height: 1;
+  overflow: hidden;
+  user-select: none;
+  background-color: #bdbdbd;
+  color: #fff;
+}
+
+.avatar--circular {
+  border-radius: 50%;
+}
+
+.avatar--rounded {
+  border-radius: 4px;
+}
+
+.avatar--square {
+  border-radius: 0;
+}
+
+.avatar--hexagonal {
+  /* Hexagonal geometry using clip-path */
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border-radius: 0;
+  box-shadow: var(--glow-primary);
+}
+
+.avatar__img {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  object-fit: cover;
+  color: transparent;
+  text-indent: 10000px;
+}
+
+.avatar__fallback {
+  width: 75%;
+  height: 75%;
+  fill: currentColor;
+}
+
+[data-theme='dark'] .avatar {
+  background-color: #616161;
+}

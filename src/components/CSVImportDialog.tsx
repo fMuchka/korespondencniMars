@@ -16,8 +16,7 @@ import {
   TableHead,
   TableRow,
   CircularProgress,
-  useTheme,
-} from '@mui/material';
+} from './core';
 
 type CSVImportDialogProps = {
   open: boolean;
@@ -26,7 +25,6 @@ type CSVImportDialogProps = {
 };
 
 const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImport }) => {
-  const theme = useTheme();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [parsedPlayers, setParsedPlayers] = useState<PlayerData[]>([]);
   const [parseErrors, setParseErrors] = useState<Record<string, string[]>>({});
@@ -120,18 +118,18 @@ const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImpo
         )}
 
         {parseErrors.file && (
-          <Alert severity="error" sx={{ mb: 2 }}>
+          <Alert severity="error" sx={{ marginBottom: 2 }}>
             {parseErrors.file.join('; ')}
           </Alert>
         )}
 
         {parseErrors && Object.keys(parseErrors).length > 0 && !parseErrors.file && (
-          <Alert severity="warning" sx={{ mb: 2 }}>
+          <Alert severity="warning" sx={{ marginBottom: 2 }}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
               Parsing Errors:
             </Typography>
             {Object.entries(parseErrors).map(([key, errors]) => (
-              <Typography key={key} variant="body2" sx={{ ml: 2 }}>
+              <Typography key={key} variant="body2" sx={{ marginLeft: 2 }}>
                 {key}: {errors.join('; ')}
               </Typography>
             ))}
@@ -139,12 +137,12 @@ const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImpo
         )}
 
         {validationErrors && Object.keys(validationErrors).length > 0 && (
-          <Alert severity="error" sx={{ mb: 2 }}>
+          <Alert severity="error" sx={{ marginBottom: 2 }}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
               Validation Errors:
             </Typography>
             {Object.entries(validationErrors).map(([key, errors]) => (
-              <Typography key={key} variant="body2" sx={{ ml: 2 }}>
+              <Typography key={key} variant="body2" sx={{ marginLeft: 2 }}>
                 {key}: {errors.join('; ')}
               </Typography>
             ))}
@@ -153,18 +151,13 @@ const CSVImportDialog: React.FC<CSVImportDialogProps> = ({ open, onClose, onImpo
 
         {parsedPlayers.length > 0 && (
           <>
-            <Typography variant="body1" sx={{ mb: 1, fontWeight: 600 }}>
+            <Typography variant="body1" sx={{ marginBottom: 1, fontWeight: 600 }}>
               Preview ({parsedPlayers.length} players):
             </Typography>
             <Box sx={{ overflowX: 'auto' }}>
-              <Table size="small">
+              <Table>
                 <TableHead>
-                  <TableRow
-                    sx={{
-                      backgroundColor:
-                        theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : '#f5f5f5',
-                    }}
-                  >
+                  <TableRow sx={{ backgroundColor: 'var(--color-surface-muted, #f5f5f5)' }}>
                     <TableCell>Name</TableCell>
                     <TableCell align="right">TR</TableCell>
                     <TableCell align="right">Awards</TableCell>

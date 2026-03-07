@@ -1,6 +1,6 @@
 import { ThemeMode } from '../utils/themeSettings';
-import { Brightness7, Brightness4 } from '@mui/icons-material';
-import { Button } from '@mui/material';
+import { Sun, Moon } from 'lucide-react';
+import { Button } from './core';
 
 export interface ThemeToggleProps {
   /**
@@ -41,7 +41,7 @@ export const ThemeToggle = (props: ThemeToggleProps) => {
       onClick={() => onToggle(mode === 'light' ? 'dark' : 'light')}
       aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {mode === 'dark' ? <Brightness4 /> : <Brightness7 />}
+      {mode === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
     </Button>
   );
 };

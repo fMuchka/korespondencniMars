@@ -1,0 +1,29 @@
+.toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toolbar--regular {
+  min-height: 64px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (min-width: 600px) {
+  .toolbar--regular {
+    min-height: 64px;
+  }
+}
+
+.toolbar--dense {
+  min-height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.toolbar--noGutters {
+  padding-left: 0;
+  padding-right: 0;
+}

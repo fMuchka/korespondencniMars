@@ -1,0 +1,182 @@
+/* Global app styles and design tokens. Intentionally non-module. */
+
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  /* --- Light Theme --- */
+  --color-primary: #0099cc; /* Bright Cyan */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #b3e5fc;
+  --color-on-primary-container: #001f3f;
+
+  --color-secondary: #d2691e; /* Mars Rust Orange */
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffccaa;
+  --color-on-secondary-container: #3e1500;
+
+  --color-tertiary: #ffd600; /* Bright Sun */
+  --color-on-tertiary: #331a00;
+  --color-tertiary-container: #ffe68c;
+  --color-on-tertiary-container: #1a0d00;
+
+  --color-background: #0a0e27;
+  --color-on-background: #e1e2e5;
+  --color-surface: #141829;
+  --color-on-surface: #e1e2e5;
+  --color-outline: #6b7280;
+
+  /* --- Glow Effects --- */
+  --glow-primary: 0 0 16px 3px rgba(0, 229, 255, 0.6);
+  --glow-primary-intense: 0 0 28px 6px rgba(0, 229, 255, 0.8);
+  --glow-secondary: 0 0 16px 3px rgba(210, 105, 30, 0.6);
+  --glow-tertiary: 0 0 16px 3px rgba(255, 214, 0, 0.5);
+}
+
+[data-theme='dark'] {
+  /* --- Dark Theme (High Tech / Space Feel) --- */
+  --color-primary: #00e5ff; /* Bright Glowing Atmosphere Cyan */
+  --color-on-primary: #001f3f;
+  --color-primary-container: #004d65;
+  --color-on-primary-container: #00e5ff;
+
+  --color-secondary: #ff8c42; /* Vibrant Mars Orange */
+  --color-on-secondary: #1a0d00;
+  --color-secondary-container: #d2691e;
+  --color-on-secondary-container: #ffccaa;
+
+  --color-tertiary: #ffd600; /* Bright Sun Highlight */
+  --color-on-tertiary: #331a00;
+  --color-tertiary-container: #8b7500;
+  --color-on-tertiary-container: #ffd600;
+
+  --color-background: #050a1a; /* Ultra Dark Space */
+  --color-on-background: #ffffff;
+  --color-surface: #0f1929; /* Elevated Surface */
+  --color-on-surface: #ffffff;
+  --color-outline: #4a7c7e;
+
+  /* --- Glow Effects --- */
+  --glow-primary: 0 0 20px 4px rgba(0, 229, 255, 0.8);
+  --glow-primary-intense: 0 0 32px 8px rgba(0, 229, 255, 1);
+  --glow-secondary: 0 0 20px 4px rgba(255, 140, 66, 0.7);
+  --glow-tertiary: 0 0 20px 4px rgba(255, 214, 0, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+.app-root {
+  color: var(--color-on-background);
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.00938em;
+  background-color: var(--color-background);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Michroma', 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+}

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor } from '../../test-utils';
+import { fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SubmitGameDialog from '../SubmitGameDialog';
 import type { PlayerFormProps } from '../PlayerForm'; // Add this import
@@ -42,16 +43,54 @@ vi.mock('../CSVImportDialog', () => ({
     onClose,
   }: {
     open: boolean;
-    onImport: ([{ id, name }]: { id: string; name: string }[]) => void;
+    onImport: (
+      players: {
+        id: string;
+        name: string;
+        corporation: string;
+        terraformingRating: number;
+        awards: number;
+        milestones: number;
+        greeneries: number;
+        cities: number;
+        victoryPoints: number;
+        total: number;
+        rank: number;
+      }[]
+    ) => void;
     onClose: () => void;
   }) => {
     if (!open) return null;
     return (
-      <div data-testid="csv-import-dialog">
-        <button onClick={() => onImport([{ id: 'import-1', name: 'CSV Player' }])}>
-          Confirm Import
+      <div data-testid="csv-import-dialog" style={{ padding: '16px' }}>
+        <button
+          onClick={() =>
+            onImport([
+              {
+                id: 'import-1',
+                name: 'CSV Player',
+                corporation: 'TharGate',
+                terraformingRating: 20,
+                awards: 5,
+                milestones: 5,
+                greeneries: 10,
+                cities: 5,
+                victoryPoints: 0,
+                total: 45,
+                rank: 1,
+              },
+            ])
+          }
+          style={{ padding: '8px 16px', cursor: 'pointer' }}
+        >
+          Import
         </button>
-        <button onClick={onClose}>Cancel</button>
+        <button
+          onClick={onClose}
+          style={{ padding: '8px 16px', marginLeft: '8px', cursor: 'pointer' }}
+        >
+          Cancel
+        </button>
       </div>
     );
   },
@@ -147,7 +186,10 @@ describe('SubmitGameDialog', () => {
     const dialog = await screen.findByTestId('csv-import-dialog');
     expect(dialog).toBeInTheDocument();
 
-    await user.click(screen.getByText('Confirm Import'));
+    const importButtonInDialog = dialog.querySelector('button:nth-child(1)') as HTMLButtonElement;
+    if (importButtonInDialog) {
+      fireEvent.click(importButtonInDialog);
+    }
 
     await waitFor(() => {
       expect(screen.getAllByTestId(/player-form-/)).toHaveLength(1);

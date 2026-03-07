@@ -13,14 +13,8 @@ test.describe('Submit Game on mobile', () => {
 
     const nameInput = page.getByLabel(/name/i).first();
     await nameInput.fill('MobileUser');
-    await page
-      .getByLabel(/corporation/i)
-      .first()
-      .click();
-    await page
-      .getByRole('option', { name: /ecoline/i })
-      .first()
-      .click();
+    const corporationInput = page.getByLabel(/corporation/i).first();
+    await corporationInput.fill('Tharsis');
     await page
       .getByLabel(/terraforming rating/i)
       .first()

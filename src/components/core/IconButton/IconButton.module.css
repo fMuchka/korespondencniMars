@@ -1,0 +1,117 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: 0;
+  border: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
+.iconButton:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='dark'] .iconButton:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}
+
+.iconButton--disabled {
+  color: rgba(0, 0, 0, 0.26);
+  cursor: default;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .iconButton--disabled {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Sizes */
+.iconButton--small {
+  padding: 5px;
+  font-size: 1.125rem;
+}
+
+.iconButton--medium {
+  padding: 8px;
+  font-size: 1.5rem;
+}
+
+.iconButton--large {
+  padding: 12px;
+  font-size: 1.75rem;
+}
+
+/* Colors */
+.iconButton--default {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+[data-theme='dark'] .iconButton--default {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.iconButton--primary {
+  color: var(--color-primary);
+}
+
+.iconButton--primary:hover {
+  background-color: rgba(var(--color-primary-rgb, 25, 118, 210), 0.04);
+}
+
+.iconButton--secondary {
+  color: var(--color-secondary);
+}
+
+.iconButton--secondary:hover {
+  background-color: rgba(var(--color-secondary-rgb, 156, 39, 176), 0.04);
+}
+
+.iconButton--error {
+  color: var(--color-error);
+}
+
+.iconButton--error:hover {
+  background-color: rgba(211, 47, 47, 0.04);
+}
+
+.iconButton--info {
+  color: var(--color-info, #0288d1);
+}
+
+.iconButton--info:hover {
+  background-color: rgba(2, 136, 209, 0.04);
+}
+
+.iconButton--success {
+  color: var(--color-success, #2e7d32);
+}
+
+.iconButton--success:hover {
+  background-color: rgba(46, 125, 50, 0.04);
+}
+
+.iconButton--warning {
+  color: var(--color-warning, #ed6c02);
+}
+
+.iconButton--warning:hover {
+  background-color: rgba(237, 108, 2, 0.04);
+}
+
+.iconButton--inherit {
+  color: inherit;
+}
