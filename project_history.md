@@ -5,19 +5,16 @@
 
 ---
 
-## 2025-11-25 | FEAT-001 | Project Initialization
+## Project Initialization
 
 - **Feature**: Created korespondencniMars - Terraforming Mars score tracking app
-- **Status**: ✅ Complete
-- **Branch**: `main`
 - **Notes**: React + TypeScript + Vite setup with Firebase integration, code quality tooling (ESLint, Prettier)
 
 ---
 
-## 2025-11-22 | FEAT-002 | Firebase Configuration Security
+## Firebase Configuration Security
 
 - **Feature**: Moved Firebase config to environment variables
-- **Status**: ✅ Complete
 - **Decisions**:
   - Use `.env` for local development to prevent credentials in git
   - Keep `.env.example` in repo as template
@@ -25,10 +22,9 @@
 
 ---
 
-## 2025-11-29 | FEAT-003 | Material UI Migration
+## Material UI Migration
 
 - **Feature**: Upgraded UI to Material UI with theme support
-- **Status**: ✅ Complete
 - **Decisions**:
   - Chose MUI for consistent, professional component library
   - Integrated custom icons for corporations
@@ -36,10 +32,9 @@
 
 ---
 
-## 2025-11-29 | FEAT-004 | Database Mocking System
+## Database Mocking System
 
 - **Feature**: Implemented Firebase database mocking for development
-- **Status**: ✅ Complete
 - **Decisions**:
   - Mock data for offline development
   - Easier testing without live Firebase connection
@@ -47,10 +42,9 @@
 
 ---
 
-## 2025-12-06 | FEAT-005 | Enhanced Player Forms
+## Enhanced Player Forms
 
 - **Feature**: Added field-level validation and auto-calculation to player forms
-- **Status**: ✅ Complete
 - **Decisions**:
   - Real-time validation for better UX
   - Auto-calculate scores based on input
@@ -58,26 +52,23 @@
 
 ---
 
-## 2025-12-06 | FEAT-006 | Corporation Selection UI
+## Corporation Selection UI
 
 - **Feature**: Enhanced corporation selection with improved UI and data
-- **Status**: ✅ Complete
 - **Notes**: Better visual representation of corporations with colors and icons
 
 ---
 
-## 2025-12-06 | FEAT-007 | Scores Table Improvements
+## Scores Table Improvements
 
 - **Feature**: Improved Scores table to show all players with corporation colors
-- **Status**: ✅ Complete
 - **Notes**: Enhanced readability and visual appeal of results
 
 ---
 
-## 2025-12-07 | FEAT-008 | Data Visualization
+## Data Visualization
 
 - **Feature**: Added placements distribution chart and score visualizations
-- **Status**: ✅ Complete
 - **Decisions**:
   - Charts for better insights into game statistics
   - Real-time updates on score submission
@@ -85,11 +76,9 @@
 
 ---
 
-## 2025-12-07 | FEAT-009 | Testing Infrastructure
+## Testing Infrastructure
 
 - **Feature**: Set up comprehensive testing framework with Vitest and Playwright
-- **Status**: ✅ Complete
-- **Duration**: 2025-12-07 to 2025-12-09
 - **Decisions**:
   - Chose Vitest over Jest for better Vite compatibility
   - Playwright for cross-browser E2E testing
@@ -98,10 +87,9 @@
 
 ---
 
-## 2025-12-09 | FEAT-010 | AI Agent Development Framework
+## AI Agent Development Framework
 
 - **Feature**: Created comprehensive AI agent specifications and workflows
-- **Status**: ✅ Complete
 - **Decisions**:
   - Defined 5 agent roles (Liaison, Coordinator, Maker, QA Buddy, Quality Lead)
   - Created workflow examples (TDD, pair programming, bug fixing, etc.)
@@ -110,10 +98,9 @@
 
 ---
 
-## 2025-12-10 | FEAT-011 | AI Specs Reorganization
+## AI Specs Reorganization
 
 - **Feature**: Restructured AI specs into portable core/project architecture
-- **Status**: ✅ Complete
 - **Decisions**:
   - Separated universal files (`core/`) from project-specific (`project/`)
   - Added Project Context Protocol for multi-project portability
@@ -125,7 +112,6 @@
 ## 2025-12-10 | FEAT-012 | Initial Test Coverage
 
 - **Feature**: Add Tests to the App
-- **Status**: ✅ Complete
 - **Decisions**:
   - Added initial tests
   - Code coverage 67.5% (statements: +67%, functions: +72%, branches: +65%)
@@ -133,12 +119,9 @@
 
 ---
 
-## 2025-12-13 | FEAT-013 | Theme Toggle: Light/Dark Mode
+## Theme Toggle: Light/Dark Mode
 
 - **Feature**: User-switchable light/dark theme with persistent preference storage
-- **Status**: ✅ Complete
-- **Branch**: `feature/themeToggle`
-- **Workflow**: Test-Driven Development (TDD)
 - **Decisions**:
   - Use localStorage for theme preference (avoid Firebase quota/cost)
   - Keep state in `App.tsx` rather than Context API (simple use case)
@@ -157,11 +140,9 @@
 
 ---
 
-## 2025-12-21 | FEAT-014 | Game Submission Form Enhancements
+## Game Submission Form Enhancements
 
 - **Feature**: Enhanced game submission form with CSV import, player name autocomplete, zero-default handling, and mobile responsiveness
-- **Status**: ✅ Complete
-- **Duration**: 2025-12-21
 - **Components**:
   - CSV Import: `CSVImportDialog.tsx`, `csvImporter.ts` utility with parsing and validation
   - Player Names: Autocomplete integration with predefined options and free text support
@@ -189,13 +170,9 @@
 ## Template Entry (Copy Below)
 
 ```markdown
-## YYYY-MM-DD | FEAT-XXX | Feature Name
+## Feature Name
 
 - **Feature**: Brief description of what was built
-- **Status**: 🔄 In Progress | ✅ Complete | ⚠️ Blocked | ❌ Cancelled
-- **Branch**: `feature/branch-name` (if applicable)
-- **PR**: #123 (if applicable)
-- **Duration**: YYYY-MM-DD to YYYY-MM-DD (optional)
 - **Decisions**:
   - Key decision 1 and rationale
   - Key decision 2 and rationale
